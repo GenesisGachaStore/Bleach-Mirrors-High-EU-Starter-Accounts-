@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta content="width=device-width, initial-scale=1.0" name="viewport">
 <meta content="#08070a" name="theme-color">
-<title>Bleach Mirrors High Catalog | Genesis Gacha Store</title>
+<title>Muv-Luv Girls' Garden X Catalog | Genesis Gacha Store</title>
 
 
 <style>
@@ -1563,18 +1563,18 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
   text-transform:uppercase;
 }
 .matched-hero-badge {
-  padding:3px 8px 3px 3px;
+  padding:3px;
   display:flex;
   align-items:center;
-  gap:6px;
+  justify-content:center;
   border:2px solid #ffcc00;
   border-radius:6px;
   background:rgba(0,0,0,.55);
   box-shadow:0 0 10px rgba(255,204,0,.55);
 }
 .matched-hero-badge img {
-  width:32px!important;
-  height:32px!important;
+  width:48px!important;
+  height:48px!important;
   padding:0!important;
   border-radius:4px;
   object-fit:cover;
@@ -1587,7 +1587,7 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
 @media (max-width:900px) { .hero-card {
   flex-basis:calc((100% - 40px) / 6);
 } .accounts {
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:minmax(0,1fr);
   gap:14px;
 } }
 @media (max-width:600px) { .bleach-panel {
@@ -1680,29 +1680,158 @@ body,.layout,.grid,.columns,.side-col,.right-col,.left-col,.sidebar,.container,.
 
 
 
-#accountImageViewer{position:fixed;inset:0;z-index:1000000;display:none;align-items:center;justify-content:center;padding:76px 76px 30px;background:rgba(0,0,0,.94);cursor:zoom-out;}
-#accountImageViewer.open{display:flex}
-#accountImageViewer .viewer-content{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;gap:12px;cursor:default;}
-#accountViewerTitle{margin:0;color:#ffe680;font-size:22px;font-weight:900;letter-spacing:1px;text-align:center;text-shadow:0 0 12px rgba(255,204,0,.55)}
-#accountViewerCount{display:none!important}
-#accountImageViewer img{display:block;max-width:min(88vw,1500px);max-height:calc(92vh - 70px);width:auto;height:auto;object-fit:contain;border:2px solid #ffcc00;border-radius:10px;box-shadow:0 0 28px rgba(255,204,0,.35);cursor:default;user-select:none;-webkit-user-drag:none}
-#accountImageViewer .viewer-close{position:absolute;top:16px;right:20px;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid #ffcc00;border-radius:50%;background:#241239;color:#ffe680;font-size:30px;font-weight:bold;cursor:pointer}
-#accountImageViewer .viewer-nav{position:absolute;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid #ffcc00;border-radius:50%;background:#241239;color:#ffe680;font-size:32px;font-weight:bold;line-height:1;cursor:pointer;z-index:2;box-shadow:0 0 14px rgba(168,85,247,.4)}
-#accountImageViewer .viewer-prev{left:calc(50% - var(--viewer-image-half, 44vw) - 58px)}
-#accountImageViewer .viewer-next{right:calc(50% - var(--viewer-image-half, 44vw) - 58px)}
-#accountImageViewer .viewer-nav:hover,#accountImageViewer .viewer-close:hover{background:#6b21a8;color:#fff;box-shadow:0 0 16px rgba(255,204,0,.55)}
-.acc > img{cursor:zoom-in}
-body.viewer-open{overflow:hidden}
-@media(max-width:600px){
- #accountImageViewer{padding:64px 58px 20px;}
- #accountImageViewer .viewer-content{gap:10px;}
- #accountViewerTitle{font-size:17px;line-height:1.2;}
- #accountImageViewer img{max-width:100%;max-height:calc(100dvh - 132px);border-radius:7px;}
- #accountImageViewer .viewer-close{top:8px;right:8px;width:42px;height:42px;font-size:27px;}
- #accountImageViewer .viewer-nav{width:42px;height:42px;font-size:28px;background:rgba(36,18,57,.96);}
- #accountImageViewer .viewer-prev{left:5px} #accountImageViewer .viewer-next{right:5px}
+/* Extra account item buttons */
+.account-item-buttons {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  padding:10px;
+  background:#181818;
+}
+.account-item-button {
+  display:block;
+  width:min(100%, 220px);
+  margin:0 auto;
+  min-width:0;
+  padding:10px 6px;
+  border:1px solid #ffcc00;
+  border-radius:6px;
+  background:linear-gradient(135deg,#32134d,#171020);
+  color:#ffe680;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  transition:background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.account-item-button:hover {
+  background:#6b21a8;
+  color:#fff;
+  box-shadow:0 0 14px rgba(255,204,0,.45);
+  transform:translateY(-1px);
+}
+#itemImageViewer {
+  position:fixed; inset:0; z-index:1000001; display:none;
+  align-items:center; justify-content:center; padding:70px 18px 24px;
+  background:rgba(0,0,0,.95);
+}
+#itemImageViewer.open { display:flex; }
+#itemImageViewer .item-viewer-content {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  width:100%; height:100%; gap:14px;
+}
+#itemImageViewer h2 {
+  margin:0; color:#ffe680; font-size:22px; font-weight:900; text-align:center;
+  text-shadow:0 0 12px rgba(255,204,0,.55);
+}
+#itemImageViewer .item-viewer-back {
+  border:1px solid #ffcc00; border-radius:7px; padding:9px 16px;
+  background:linear-gradient(135deg,#32134d,#171020); color:#ffe680;
+  font-size:12px; font-weight:900; letter-spacing:.5px; cursor:pointer;
+  box-shadow:0 0 12px rgba(255,204,0,.18);
+}
+#itemImageViewer .item-viewer-back:hover { background:#6b21a8; color:#fff; }
+#itemImageViewer img {
+  display:block; max-width:96vw; max-height:82vh; width:auto; height:auto;
+  object-fit:contain; border:2px solid #ffcc00; border-radius:10px;
+  box-shadow:0 0 28px rgba(255,204,0,.35);
+}
+#itemImageViewer .item-viewer-close,
+#itemImageViewer .item-viewer-nav {
+  position:absolute; display:flex; align-items:center; justify-content:center;
+  width:48px; height:48px; border:1px solid #ffcc00; border-radius:50%;
+  background:#241239; color:#ffe680; font-size:30px; font-weight:bold;
+  cursor:pointer; z-index:2; touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+#itemImageViewer .item-viewer-close { top:auto; right:auto; left:auto; bottom:auto; font-size:28px; }
+#itemImageViewer .item-viewer-prev { left:auto; right:auto; top:auto; transform:translateY(-50%); }
+#itemImageViewer .item-viewer-next { left:auto; right:auto; top:auto; transform:translateY(-50%); }
+#itemImageViewer .item-viewer-nav:hover,
+#itemImageViewer .item-viewer-close:hover {
+  background:#6b21a8; color:#fff; box-shadow:0 0 16px rgba(255,204,0,.55);
+}
+#itemImageViewer .item-viewer-nav:disabled { opacity:.35; cursor:default; }
+@media(max-width:600px) {
+  .account-item-buttons { justify-content:center; padding:8px 6px; }
+  .account-item-button { width:min(100%, 220px); margin:0 auto; padding:10px 4px; font-size:11px; min-height:42px; }
+  #itemImageViewer {
+    box-sizing:border-box; padding:58px 58px 18px;
+    overflow:hidden; touch-action:pan-y;
+  }
+  #itemImageViewer .item-viewer-content {
+    min-width:0; min-height:0; gap:10px;
+    pointer-events:none;
+  }
+  #itemImageViewer h2 {
+    max-width:100%; font-size:17px; line-height:1.2;
+    pointer-events:none;
+  }
+  #itemImageViewer img {
+    max-width:100%; max-height:calc(100dvh - 132px);
+    object-fit:contain; pointer-events:auto;
+  }
+  #itemImageViewer > .item-viewer-nav {
+    position:fixed; z-index:1000003;
+    width:48px; height:56px; min-width:48px; min-height:56px;
+    border-radius:12px; font-size:38px; line-height:1;
+    background:rgba(36,18,57,.96);
+    box-shadow:0 2px 12px rgba(0,0,0,.8), 0 0 10px rgba(255,204,0,.35);
+  }
+  #itemImageViewer > .item-viewer-prev {
+    left:5px; right:auto; top:50%; bottom:auto; transform:translateY(-50%);
+  }
+  #itemImageViewer > .item-viewer-next {
+    right:5px; left:auto; top:50%; bottom:auto; transform:translateY(-50%);
+  }
+  #itemImageViewer > .item-viewer-close {
+    top:8px; right:8px; left:auto; bottom:auto;
+    width:42px; height:42px; min-width:42px; min-height:42px;
+    font-size:27px; border-radius:50%;
+  }
 }
 
+#accountImageViewer {
+  position:fixed; inset:0; z-index:1000000; display:none;
+  align-items:center; justify-content:center; padding:76px 72px 30px;
+  background:rgba(0,0,0,.94); cursor:zoom-out;
+}
+#accountImageViewer.open { display:flex; }
+#accountImageViewer .viewer-content {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  width:100%; height:100%; gap:12px; cursor:default;
+}
+#accountImageViewer .viewer-title {
+  margin:0; color:#ffe680; font-size:22px; font-weight:900;
+  letter-spacing:1px; text-align:center; text-shadow:0 0 12px rgba(255,204,0,.55);
+}
+#accountImageViewer img {
+  display:block; max-width:min(96vw,1500px); max-height:calc(92vh - 70px);
+  width:auto; height:auto; object-fit:contain; border:2px solid #ffcc00;
+  border-radius:10px; box-shadow:0 0 28px rgba(255,204,0,.35); cursor:default;
+}
+#accountImageViewer .viewer-btn {
+  position:absolute; display:flex; align-items:center; justify-content:center;
+  width:48px; height:48px; border:1px solid #ffcc00; border-radius:50%;
+  background:#241239; color:#ffe680; font-size:30px; font-weight:bold; cursor:pointer;
+}
+#accountImageViewer .viewer-close { top:auto; right:auto; left:auto; bottom:auto; font-size:28px; }
+#accountImageViewer .viewer-prev { left:auto; right:auto; top:auto; transform:translateY(-50%); }
+#accountImageViewer .viewer-next { left:auto; right:auto; top:auto; transform:translateY(-50%); }
+#accountImageViewer .viewer-btn:hover { background:#6b21a8; color:#fff; box-shadow:0 0 16px rgba(255,204,0,.55); }
+#accountImageViewer .viewer-items-btn {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:38px; padding:8px 22px; margin:0;
+  border:1.5px solid #ffcc00; border-radius:9px;
+  background:linear-gradient(90deg,#3b176e 0%,#7e22ce 50%,#3b176e 100%);
+  color:#ffe680; font-size:12px; font-weight:900; letter-spacing:1px;
+  cursor:pointer; box-shadow:0 0 14px rgba(168,85,247,.4);
+  touch-action:manipulation; pointer-events:auto;
+}
+#accountImageViewer .viewer-items-btn:hover {
+  background:linear-gradient(90deg,#581c87 0%,#9333ea 50%,#581c87 100%);
+  color:#fff; box-shadow:0 0 18px rgba(255,204,0,.55);
+}
+.acc > img { cursor:zoom-in; }
 </style>
 <style>
 /* Final mobile polish: keep the main banner first and make every block fit the screen */
@@ -1741,10 +1870,368 @@ body.viewer-open{overflow:hidden}
 }
 </style>
 
+<style id="account-viewer-mobile-clean">
+/* Mobile image preview only: one image, usable arrows, no legacy viewer overrides */
+@media screen and (max-width: 600px) {
+  #accountImageViewer {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 1000000 !important;
+    box-sizing: border-box !important;
+    padding: 58px 58px 18px !important;
+    overflow: hidden !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #accountImageViewer .viewer-content {
+    display: flex !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    gap: 10px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    pointer-events: none !important;
+  }
+  #accountImageViewer .viewer-items-btn {
+    position:relative !important;
+    z-index:1000003 !important;
+    min-height:40px !important;
+    padding:8px 20px !important;
+    font-size:11px !important;
+    pointer-events:auto !important;
+  }
+  #accountImageViewer .viewer-title {
+    max-width: 100% !important;
+    margin: 0 !important;
+    font-size: 17px !important;
+    line-height: 1.2 !important;
+    pointer-events: none !important;
+  }
+  /* The preview contains exactly one img element; keep it fully inside the phone viewport. */
+  #accountImageViewer .viewer-content > img {
+    display: block !important;
+    flex: 0 1 auto !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: calc(100dvh - 132px) !important;
+    object-fit: contain !important;
+    pointer-events: auto !important;
+  }
+  #accountImageViewer > .viewer-btn {
+    position: fixed !important;
+    z-index: 1000002 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 48px !important;
+    height: 56px !important;
+    min-width: 48px !important;
+    min-height: 56px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 1px solid #ffcc00 !important;
+    border-radius: 12px !important;
+    background: rgba(36,18,57,.96) !important;
+    color: #ffe680 !important;
+    font-size: 38px !important;
+    line-height: 1 !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,.8), 0 0 10px rgba(255,204,0,.35) !important;
+    touch-action: manipulation !important;
+    -webkit-tap-highlight-color: transparent !important;
+    pointer-events: auto !important;
+  }
+  #accountImageViewer > .viewer-prev {
+    left: 5px !important;
+    right: auto !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+  }
+  #accountImageViewer > .viewer-next {
+    right: 5px !important;
+    left: auto !important;
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+  }
+  #accountImageViewer > .viewer-close {
+    top: 8px !important;
+    right: 8px !important;
+    left: auto !important;
+    bottom: auto !important;
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    font-size: 27px !important;
+    border-radius: 50% !important;
+    transform: none !important;
+  }
+}
+</style>
+
+<style id="muvluv-hero-tiles-clean">
+/* Larger image-only hero tiles; full artwork stays visible */
+.heroes-grid {
+  display: grid !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  max-width: 1040px !important;
+}
+.hero-card {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
+  border-radius: 9px !important;
+}
+.hero-card img {
+  width: 100% !important;
+  height: 100% !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  background: #10091b !important;
+}
+.hero-card .cb-area {
+  position: absolute !important;
+  top: 5px !important;
+  right: 5px !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.hero-card .cb {
+  width: 19px !important;
+  height: 19px !important;
+  border-radius: 4px !important;
+}
+@media (max-width: 600px) {
+  .heroes-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 8px !important; }
+}
+@media (max-width: 380px) {
+  .heroes-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 7px !important; }
+}
+</style>
+
+
+<style id="muvluv-hero-fit-10-final">
+/* Keep the exact portrait proportions and 12-column sizing from the backup.
+   The checkbox is placed BELOW the full-size portrait, not over it. */
+.bleach-panel .heroes-grid,
+#heroesGrid {
+  display: grid !important;
+  grid-template-columns: repeat(12, minmax(0, 1fr)) !important;
+  grid-auto-flow: row !important;
+  gap: 5px !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 0 0 6px !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+#heroesGrid > .hero-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+#heroesGrid > .hero-card > img {
+  display: block !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 187 / 240 !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  object-fit: contain !important;
+  background: #10091b !important;
+}
+#heroesGrid .hero-name-label {
+  display: flex !important;
+  position: static !important;
+  width: 100% !important;
+  min-height: 22px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 4px 2px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(168,85,247,.35) !important;
+  background: #140b24 !important;
+  color: #ffe680 !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  line-height: 1.1 !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+/* Dedicated checkbox row below the unchanged full-size hero image. */
+#heroesGrid .cb-area {
+  position: relative !important;
+  inset: auto !important;
+  flex: 0 0 25px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 25px !important;
+  min-height: 25px !important;
+  margin: 0 !important;
+  padding: 3px 0 !important;
+  border: 0 !important;
+  border-top: 1px solid #6b42a8 !important;
+  background: #26173d !important;
+  box-sizing: border-box !important;
+}
+#heroesGrid .cb {
+  display: flex !important;
+  position: relative !important;
+  width: 17px !important;
+  height: 17px !important;
+  min-width: 17px !important;
+  min-height: 17px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 2px solid #d6a800 !important;
+  border-radius: 3px !important;
+  background: #140b24 !important;
+  box-sizing: border-box !important;
+}
+#heroesGrid .hero-card.active .cb::after {
+  content: "✔" !important;
+  display: block !important;
+  color: #140b24 !important;
+  font: 900 12px/1 Arial, sans-serif !important;
+}
+</style>
+
+<style id="muvluv-hero-filter-hidden">#accounts .acc[hidden]{display:none!important;}</style>
+
+<style id="muvluv-reference-style-hero-checkbox">
+/* Same checkbox treatment as the Bleach reference: animated gold box + CSS tick. */
+#heroesGrid .hero-card .cb {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  color: #140b24 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+}
+#heroesGrid .hero-card.active .cb {
+  background: #ffcc00 !important;
+  border-color: #fff0a6 !important;
+  animation: cbSelectedGoldGlow 2.2s ease-in-out infinite !important;
+}
+#heroesGrid .hero-card.active .cb::after {
+  content: "✔" !important;
+  display: block !important;
+  color: #140b24 !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  line-height: 1 !important;
+}
+</style>
+
+
+<style id="hero-name-two-line-fix">
+/* Allow long hero names to wrap into at most two readable lines. */
+#heroesGrid .hero-name-label {
+  display: -webkit-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 34px !important;
+  height: auto !important;
+  max-height: 2.8em !important;
+  padding: 5px 5px !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow: hidden !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+}
+</style>
+
+<style id="hero-full-name-and-variant-layout">
+#heroesGrid .hero-name-label {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  min-height: 62px !important;
+  max-height: none !important;
+  height: auto !important;
+  padding: 5px 5px 6px !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  text-align: center !important;
+  line-height: 1.12 !important;
+}
+#heroesGrid .hero-name-character {
+  display: block !important;
+  max-width: 100% !important;
+  color: #ffe680 !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  overflow-wrap: anywhere !important;
+}
+#heroesGrid .hero-name-title {
+  display: block !important;
+  max-width: 100% !important;
+  color: #e5d5ff !important;
+  font-size: 8px !important;
+  font-weight: 600 !important;
+  line-height: 1.15 !important;
+  overflow-wrap: anywhere !important;
+}
+#heroesGrid .hero-name-variant {
+  display: inline-block !important;
+  margin-top: 2px !important;
+  padding: 2px 6px !important;
+  border: 1px solid rgba(255, 204, 0, .55) !important;
+  border-radius: 9px !important;
+  background: linear-gradient(135deg, #38204f, #21132f) !important;
+  color: #ffd76a !important;
+  font-size: 7px !important;
+  font-weight: 900 !important;
+  letter-spacing: .45px !important;
+  line-height: 1 !important;
+  text-transform: uppercase !important;
+}
+</style>
+
 </head>
 <body>
 <main class="container">
-<h1 class="visually-hidden">Bleach Mirrors High Catalog - Genesis Gacha Store</h1>
+<h1 class="visually-hidden">Muv-Luv Girls' Garden X Catalog - Genesis Gacha Store</h1>
 <nav aria-label="Main navigation" class="bleach-top-nav">
 <a class="btn-back-home" href="https://genesisgachastore.github.io/home/">🏠 Home • Genesis Gacha Store</a>
 </nav>
@@ -1752,7 +2239,7 @@ body.viewer-open{overflow:hidden}
 <div class="left-info-stack">
 <section aria-label="EpicNPC trusted seller" class="trusted-panel">
 <div class="trusted-panel-title">⭐ 100% Trusted Seller ⭐</div>
-<a class="trusted-panel-link" href="https://www.epicnpc.com/threads/eu-starter-catalog-chapter-1-map-1-guest-accounts-15e-daily-update.3263407/" rel="noopener" target="_blank">
+<a class="trusted-panel-link" href="https://www.epicnpc.com/threads/muv-luv-girls-garden-x-na-starter-7ssr-gems-15e.3272624/" rel="noopener" target="_blank">
             🔥 CLICK HERE FOR EPICNPC TOPIC
           </a>
 <img alt="EpicNPC Trusted Seller" src="home/epicnpc.png">
@@ -1781,12 +2268,12 @@ body.viewer-open{overflow:hidden}
 <span class="pay-badge pay-paypal">🅿️ PayPal</span>
 <span class="pay-badge pay-steam">🎮 Steam Gift Cards (EU)</span>
 </div>
-<section aria-label="Bleach Mirrors High hero filter" class="bleach-panel">
-<div class="bleach-title">BLEACH: MIRRORS HIGH</div>
-<div class="bleach-subtitle">EU • GUEST STARTER CATALOG • SELECT HEROES TO FILTER</div>
-<div class="heroes-grid" id="heroes"></div>
+<section aria-label="Muv-Luv Girls' Garden X account catalog" class="bleach-panel">
+<div class="bleach-title-strip">MUV-LUV GIRLS' GARDEN X <span class="bleach-catalog-line">NA • STARTER ACCOUNTS</span></div>
+<div class="hero-filter-heading">SELECT HEROES TO FILTER</div>
+<div class="heroes-grid" id="heroesGrid" aria-label="Hero selection"></div>
 </section>
-<div aria-live="polite" class="status" id="status"></div>
+<div aria-live="polite" class="status" id="status">Loading accounts...</div>
 <div class="accounts" id="accounts"></div>
 </div>
 <aside aria-label="Visitor statistics" class="visitor-stack">
@@ -1846,1348 +2333,995 @@ body.viewer-open{overflow:hidden}
   
 </script>
 <script>
+(() => {
+  "use strict";
 
+  // Hero portraits are loaded in numeric order: heroes/hero_1 ... heroes/hero_78.
+  const HERO_FOLDER = "heroes/";
+  const HERO_COUNT = 80;
+  const HERO_EXTENSIONS = ["png", "jpg", "jpeg", "webp"];
+  const HERO_NAMES_FILE = "heroes/heroes.txt";
+  // Embedded heroes.txt: display order follows these lines exactly.
+  const EMBEDDED_HEROES_TXT = `hero_2 = Senka Himekawa - Christmas Strategist (Aggressive)
+hero_3 = Liu Cuilan - Architect of Chaos (Aggressive)
+hero_5 = Evi Leenhardt - Genius Hacker (Aggressive)
+hero_13 = Rosie Hughes - Bewitching Promo Girl (Aggressive)
+hero_20 = Meru Momozono - Sirius Sugar's Ace (Aggressive)
+hero_22 = Fee Drese - Shy and Steamy (Aggressive)
+hero_26 = Uruu Namise - Timid Girl Seeking Praise (Aggressive)
+hero_27 = Saya Shiun - Bunny in Heat (Aggressive)
+hero_31 = Layla Jenkins - Fighting Entrepreneur (Aggressive)
+hero_32 = Laura Kuromori - Mountain Guardian (Aggressive)
+hero_33 = Jiang Xiaohua - Committee Strategist (Aggressive)
+hero_36 = Noelle Arouet - Sports Fest Hooligan (Aggressive)
+hero_39 = Lilly Lavoie - Heroic Singer (Aggressive)
+hero_41 = Charlotte Blanc - Devoted Older Sister (Aggressive)
+hero_44 = Miriam Hayward - High-Spirited Archmage (Aggressive)
+hero_46 = Mao Taiga - Midsummer Chief Prefect (Aggressive)
+hero_48 = Layla Jenkins - Gorgeous Night Party (Aggressive)
+hero_71 = Hiiro Sakakino - Sprinting Lone Wolf of Freedom (Aggressive)
+hero_79 = Elena Pastelkova - Hardworking Girl Unwinding in the Hot Spring (Aggressive)
+hero_6 = Rosie Hughes - Fantasy Sculptor (Shy)
+hero_11 = Kanon Momozono - Self-Proclaimed Queen of Everything (Shy)
+hero_17 = Liu Cuilan - Shy Casino Bunny (Shy)
+hero_19 = Olga Volkova - Loving Mother of the Steamy Hot Springs (Shy)
+hero_24 = Evi Leenhardt - Jiangshi Hacker (Shy)
+hero_38 = Senka Himekawa - Cutthroat Strategist (Shy)
+hero_42 = Meru Momozono - Feelings Walking Side-by-Side (Shy)
+hero_45 = Miu Kirisaki - Shy Maid of the Mansion (Shy)
+hero_47 = Chiyuru Tsukigase - Maze Enthusiast (Shy)
+hero_49 = Lilly Lavoie - Former Diva Who Stepped Off the Stage (Shy)
+hero_51 = Kate Fournier - Pure-Hearted Noble Knight (Shy)
+hero_53 = Julie Stacy - Snowy Mountain Girl (Shy)
+hero_60 = Anis Bennett - Seaside Sweet Devil (Shy)
+hero_63 = Shirona Ichijo - Radiant Ray of Hope (Shy)
+hero_64 = Fee Drese - Hot Spring (Shy)
+hero_66 = Lydia Eldridge - Helping Stroll in Summer (Shy)
+hero_68 = Tatiana Drozdova - Sage of Deep Insight (Shy)
+hero_75 = Rami Kuchiba - Fierce Competitor (Shy)
+hero_80 = Aya Monove - Warrior of the Frontier Military Nation (Shy)
+hero_69 = Olga & Nadja - Intertwined Mother-Daughter Bond (Cute / Aggressive)
+hero_4 = Flute Melville - Gyaru Influencer (Cute)
+hero_7 = Luna Mellow - Smart and Hungry (Cute)
+hero_8 = Aoi Ikoma - Strict Disciplinarian (Cute)
+hero_25 = Kate Fournier - Timid Paladin (Cute)
+hero_29 = Nataliya Cherkasova - Shy Girl with a Bear (Cute)
+hero_34 = Elena Pastelkova - Heart-Attuned Life of the Party (Cute)
+hero_35 = Nanairo Narutaki - Versatile Leader (Cute)
+hero_37 = Sumika Kagami - True Childhood Friend (Cute)
+hero_43 = Evi Leenhardt - Ideal-Seeking Executive Member (Cute)
+hero_52 = Dorothea Kirkland - Herald of a New Era (Cute)
+hero_57 = Maya Tachibana - Warm-Hearted School Doctor (Cute)
+hero_58 = Yui Takamura - Noble Swordswoman of the Empire (Cute)
+hero_65 = Rami Kuchiba - New Year's Lucky Charm (Cute)
+hero_70 = Anis Bennett - Love-Hungry Tease (Cute)
+hero_73 = Kurara Kira - Forthright Tsundere (Cute)
+hero_74 = Shinka Himukai - Sports Fest Supporter (Cute)
+hero_1 = Aoi Ikoma - Graceful Flower of Order (Smart)
+hero_9 = Maia Yunagi - Gentle Slacker (Smart)
+hero_10 = Saya Shiun - Secretly Yearning Lady (Smart)
+hero_12 = Fee Drese - Enthusiastic Executive Member (Smart)
+hero_14 = Chiyuru Tsukigase - New Year's Maze Expert (Smart)
+hero_15 = Rami Kuchiba - Indomitable Wings Soaring the Sky (Smart)
+hero_16 = Aya Monove - Warrior of the Frontier Military Realm (Smart)
+hero_18 = Harriet Mills - Sharp-Tongued Grand Sage (Smart)
+hero_21 = Yulia Barnes - Hedonistic Wild Card (Smart)
+hero_23 = Flute Melville - #CuteVampireStreamer♪ (Smart)
+hero_40 = Meru Momozono - Self-Proclaimed Top Idol (Smart)
+hero_54 = Nina/Gina Mishina - Twin-Winged Frontrunners (Smart)
+hero_56 = Sienna Clark - Former Diva (Smart)
+hero_59 = Jiang Xiaohua - Beachside Schemer (Smart)
+hero_61 = Lucie Moorcroft - Close Companion (Smart)
+hero_62 = Reivel Brightleaf - Noble Runway Model (Smart)
+hero_72 = Kurara Kira - Christmas Singer (Smart)
+hero_77 = Lilly Lavoie - Hero of Justice (Smart)
+hero_28 = Lydia Eldridge - Pure-Hearted Genius (Comical)
+hero_50 = Lilly Lavoie - Quiet Diva Weaving Melodies (Comical)
+hero_55 = Liliya Oriens - Saint of the Holy Divine Realm (Comical)
+hero_78 = Dorothea Kirkland - Noble Grace (Comical)
+hero_30 = Kotoha - Rebel vs. the World (Clever)
+hero_67 = Olga Volkova - Steely Veteran Mother (Clever)
+hero_76 = Hiiro Sakakino - Scarlet Lone Wolf (Clever)`;
+  const grid = document.getElementById("heroesGrid");
+  if (!grid) return;
 
-  let HEROJI = [];
-  const NALOZI = [
-    {
-        "naziv": "Account#1",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "yoruichi shihoin",
-            "bambietta basterbine",
-            "renji abarai"
-        ],
-        "slika": "accounts/Account%231/acc_1.jpg"
-    },
-    {
-        "naziv": "Account#2",
-        "heroji": [
-            "sosuke aizen",
-            "soi fon",
-            "yasutora sado",
-            "uryu ishida"
-        ],
-        "slika": "accounts/Account%232/acc_2.jpg"
-    },
-    {
-        "naziv": "Account#3",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "orihime inoue (v2)",
-            "yoruichi shihoin",
-            "byakuya kuchiki",
-            "grimmjow jaegerjaquez"
-        ],
-        "slika": "accounts/Account%233/acc_3.jpg"
-    },
-    {
-        "naziv": "Account#4",
-        "heroji": [
-            "sosuke aizen",
-            "soi fon",
-            "orihime inoue",
-            "bambietta basterbine",
-            "grimmjow jaegerjaquez"
-        ],
-        "slika": "accounts/Account%234/acc_4.jpg"
-    },
-    {
-        "naziv": "Account#5",
-        "heroji": [
-            "sosuke aizen",
-            "yasutora sado",
-            "grimmjow jaegerjaquez (v2)"
-        ],
-        "slika": "accounts/Account%235/acc_5.jpg"
-    },
-    {
-        "naziv": "Account#6",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "gin ichimaru",
-            "yasutora sado",
-            "uryu ishida",
-            "rukia kuchiki",
-            "renji abarai (v2)"
-        ],
-        "slika": "accounts/Account%236/acc_6.jpg"
-    },
-    {
-        "naziv": "Account#7",
-        "heroji": [
-            "sosuke aizen",
-            "orihime inoue",
-            "yoruichi shihoin",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%237/acc_7.jpg"
-    },
-    {
-        "naziv": "Account#8",
-        "heroji": [
-            "sosuke aizen",
-            "ulquiorra shifar (v2)",
-            "toshiro hitsugaya (winter 2026)",
-            "shinji hirako",
-            "bambietta basterbine",
-            "rukia kuchiki",
-            "grimmjow jaegerjaquez"
-        ],
-        "slika": "accounts/Account%238/acc_8.jpg"
-    },
-    {
-        "naziv": "Account#9",
-        "heroji": [
-            "sosuke aizen",
-            "shinji hirako",
-            "toshiro hitsugaya",
-            "rukia kuchiki",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%239/acc_9.jpg"
-    },
-    {
-        "naziv": "Account#10",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "soi fon",
-            "rukia kuchiki (v2)",
-            "ichigo kurosaki (v2)"
-        ],
-        "slika": "accounts/Account%2310/acc_10.jpg"
-    },
-    {
-        "naziv": "Account#11",
-        "heroji": [
-            "sosuke aizen",
-            "orihime inoue",
-            "rangiku matsumoto (v2)",
-            "toshiro hitsugaya",
-            "renji abarai"
-        ],
-        "slika": "accounts/Account%2311/acc_11.jpg"
-    },
-    {
-        "naziv": "Account#12",
-        "heroji": [
-            "sosuke aizen",
-            "bambietta basterbine",
-            "mayuri kurotsuchi",
-            "grimmjow jaegerjaquez"
-        ],
-        "slika": "accounts/Account%2312/acc_12.jpg"
-    },
-    {
-        "naziv": "Account#13",
-        "heroji": [
-            "sosuke aizen",
-            "rukia kuchiki (winter 2026)",
-            "yoruichi shihoin",
-            "grimmjow jaegerjaquez"
-        ],
-        "slika": "accounts/Account%2313/acc_13.jpg"
-    },
-    {
-        "naziv": "Account#14",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "toshiro hitsugaya",
-            "rukia kuchiki"
-        ],
-        "slika": "accounts/Account%2314/acc_14.jpg"
-    },
-    {
-        "naziv": "Account#15",
-        "heroji": [
-            "sosuke aizen",
-            "yoruichi shihoin",
-            "bambietta basterbine",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2315/acc_15.jpg"
-    },
-    {
-        "naziv": "Account#16",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "bambietta basterbine",
-            "rukia kuchiki",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2316/acc_16.jpg"
-    },
-    {
-        "naziv": "Account#17",
-        "heroji": [
-            "sosuke aizen",
-            "toshiro hitsugaya (winter 2026)",
-            "gin ichimaru",
-            "rukia kuchiki",
-            "byakuya kuchiki"
-        ],
-        "slika": "accounts/Account%2317/acc_17.jpg"
-    },
-    {
-        "naziv": "Account#18",
-        "heroji": [
-            "sosuke aizen",
-            "gin ichimaru",
-            "uryu ishida",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2318/acc_18.jpg"
-    },
-    {
-        "naziv": "Account#19",
-        "heroji": [
-            "sosuke aizen",
-            "gin ichimaru",
-            "yoruichi shihoin",
-            "uryu ishida"
-        ],
-        "slika": "accounts/Account%2319/acc_19.jpg"
-    },
-    {
-        "naziv": "Account#20",
-        "heroji": [
-            "sosuke aizen",
-            "gin ichimaru",
-            "orihime inoue",
-            "mayuri kurotsuchi",
-            "byakuya kuchiki"
-        ],
-        "slika": "accounts/Account%2320/acc_20.jpg"
-    },
-    {
-        "naziv": "Account#21",
-        "heroji": [
-            "sosuke aizen",
-            "ulquiorra shifar",
-            "gin ichimaru",
-            "rangiku matsumoto (v2)",
-            "uryu ishida"
-        ],
-        "slika": "accounts/Account%2321/acc_21.jpg"
-    },
-    {
-        "naziv": "Account#22",
-        "heroji": [
-            "sosuke aizen",
-            "yoruichi shihoin (v2)",
-            "bambietta basterbine (v2)",
-            "rukia kuchiki (v2)"
-        ],
-        "slika": "accounts/Account%2322/acc_22.jpg"
-    },
-    {
-        "naziv": "Account#23",
-        "heroji": [
-            "sosuke aizen",
-            "toshiro hitsugaya (winter 2026)",
-            "gin ichimaru",
-            "rangiku matsumoto",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2323/acc_23.jpg"
-    },
-    {
-        "naziv": "Account#24",
-        "heroji": [
-            "sosuke aizen",
-            "kisuke urahara",
-            "mayuri kurotsuchi",
-            "ichigo kurosaki (v2)"
-        ],
-        "slika": "accounts/Account%2324/acc_24.jpg"
-    },
-    {
-        "naziv": "Account#25",
-        "heroji": [
-            "sosuke aizen",
-            "toshiro hitsugaya (winter 2026)",
-            "orihime inoue (v2)",
-            "bambietta basterbine",
-            "rukia kuchiki",
-            "ichigo kurosaki (v2)"
-        ],
-        "slika": "accounts/Account%2325/acc_25.jpg"
-    },
-    {
-        "naziv": "Account#26",
-        "heroji": [
-            "sosuke aizen",
-            "orihime inoue",
-            "yasutora sado",
-            "uryu ishida"
-        ],
-        "slika": "accounts/Account%2326/acc_26.jpg"
-    },
-    {
-        "naziv": "Account#27",
-        "heroji": [
-            "sosuke aizen",
-            "toshiro hitsugaya",
-            "rukia kuchiki",
-            "ichigo kurosaki (v2)"
-        ],
-        "slika": "accounts/Account%2327/acc_27.jpg"
-    },
-    {
-        "naziv": "Account#28",
-        "heroji": [
-            "sosuke aizen",
-            "gin ichimaru (v2)",
-            "toshiro hitsugaya (v2)",
-            "rukia kuchiki",
-            "grimmjow jaegerjaquez"
-        ],
-        "slika": "accounts/Account%2328/acc_28.jpg"
-    },
-    {
-        "naziv": "Account#29",
-        "heroji": [
-            "sosuke aizen",
-            "yoruichi shihoin",
-            "rukia kuchiki"
-        ],
-        "slika": "accounts/Account%2329/acc_29.jpg"
-    },
-    {
-        "naziv": "Account#31",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "kisuke urahara",
-            "rukia kuchiki",
-            "byakuya kuchiki",
-            "renji abarai"
-        ],
-        "slika": "accounts/Account%2331/acc_31.jpg"
-    },
-    {
-        "naziv": "Account#32",
-        "heroji": [
-            "sosuke aizen",
-            "toshiro hitsugaya",
-            "yoruichi shihoin",
-            "bambietta basterbine",
-            "mayuri kurotsuchi"
-        ],
-        "slika": "accounts/Account%2332/acc_32.jpg"
-    },
-    {
-        "naziv": "Account#33",
-        "heroji": [
-            "sosuke aizen",
-            "kisuke urahara",
-            "toshiro hitsugaya",
-            "uryu ishida"
-        ],
-        "slika": "accounts/Account%2333/acc_33.jpg"
-    },
-    {
-        "naziv": "Account#34",
-        "heroji": [
-            "sosuke aizen",
-            "toshiro hitsugaya",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2334/acc_34.jpg"
-    },
-    {
-        "naziv": "Account#35",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "kisuke urahara",
-            "toshiro hitsugaya",
-            "uryu ishida",
-            "bambietta basterbine",
-            "mayuri kurotsuchi",
-            "rukia kuchiki",
-            "renji abarai",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2335/acc_35.jpg"
-    },
-    {
-        "naziv": "Account#36",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "mayuri kurotsuchi",
-            "renji abarai"
-        ],
-        "slika": "accounts/Account%2336/acc_36.jpg"
-    },
-    {
-        "naziv": "Account#37",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "toshiro hitsugaya",
-            "uryu ishida"
-        ],
-        "slika": "accounts/Account%2337/acc_37.jpg"
-    },
-    {
-        "naziv": "Account#38",
-        "heroji": [
-            "sosuke aizen",
-            "gin ichimaru",
-            "orihime inoue",
-            "uryu ishida",
-            "renji abarai"
-        ],
-        "slika": "accounts/Account%2338/acc_38.jpg"
-    },
-    {
-        "naziv": "Account#39",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "kisuke urahara",
-            "gin ichimaru",
-            "shinji hirako",
-            "rangiku matsumoto (v2)",
-            "rukia kuchiki",
-            "renji abarai"
-        ],
-        "slika": "accounts/Account%2339/acc_39.jpg"
-    },
-    {
-        "naziv": "Account#40",
-        "heroji": [
-            "sosuke aizen",
-            "orihime inoue",
-            "rangiku matsumoto (v2)",
-            "renji abarai"
-        ],
-        "slika": "accounts/Account%2340/acc_40.jpg"
-    },
-    {
-        "naziv": "Account#41",
-        "heroji": [
-            "sosuke aizen",
-            "yasutora sado",
-            "renji abarai",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2341/acc_41.jpg"
-    },
-    {
-        "naziv": "Account#42",
-        "heroji": [
-            "sosuke aizen",
-            "orihime inoue (v2)",
-            "bambietta basterbine",
-            "rukia kuchiki"
-        ],
-        "slika": "accounts/Account%2342/acc_42.jpg"
-    },
-    {
-        "naziv": "Account#43",
-        "heroji": [
-            "sosuke aizen",
-            "uryu ishida",
-            "bambietta basterbine",
-            "byakuya kuchiki",
-            "renji abarai",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2343/acc_43.jpg"
-    },
-    {
-        "naziv": "Account#44",
-        "heroji": [
-            "sosuke aizen",
-            "orihime inoue",
-            "rukia kuchiki",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2344/acc_44.jpg"
-    },
-    {
-        "naziv": "Account#45",
-        "heroji": [
-            "sosuke aizen",
-            "gin ichimaru",
-            "rangiku matsumoto",
-            "yoruichi shihoin",
-            "renji abarai"
-        ],
-        "slika": "accounts/Account%2345/acc_45.jpg"
-    },
-    {
-        "naziv": "Account#46",
-        "heroji": [
-            "sosuke aizen",
-            "orihime inoue",
-            "yasutora sado",
-            "uryu ishida",
-            "rukia kuchiki"
-        ],
-        "slika": "accounts/Account%2346/acc_46.jpg"
-    },
-    {
-        "naziv": "Account#47",
-        "heroji": [
-            "sosuke aizen",
-            "yoruichi shihoin",
-            "bambietta basterbine",
-            "grimmjow jaegerjaquez"
-        ],
-        "slika": "accounts/Account%2347/acc_47.jpg"
-    },
-    {
-        "naziv": "Account#48",
-        "heroji": [
-            "sosuke aizen",
-            "ulquiorra shifar",
-            "toshiro hitsugaya",
-            "grimmjow jaegerjaquez"
-        ],
-        "slika": "accounts/Account%2348/acc_48.jpg"
-    },
-    {
-        "naziv": "Account#49",
-        "heroji": [
-            "sosuke aizen",
-            "rangiku matsumoto (v2)",
-            "mayuri kurotsuchi",
-            "rukia kuchiki"
-        ],
-        "slika": "accounts/Account%2349/acc_49.jpg"
-    },
-    {
-        "naziv": "Account#50",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "kisuke urahara",
-            "yasutora sado",
-            "yoruichi shihoin",
-            "bambietta basterbine",
-            "byakuya kuchiki"
-        ],
-        "slika": "accounts/Account%2350/acc_50.jpg"
-    },
-    {
-        "naziv": "Account#51",
-        "heroji": [
-            "sosuke aizen",
-            "toshiro hitsugaya (winter 2026)",
-            "gin ichimaru",
-            "yasutora sado",
-            "rukia kuchiki",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2351/acc_51.jpg"
-    },
-    {
-        "naziv": "Account#52",
-        "heroji": [
-            "sosuke aizen",
-            "yasutora sado",
-            "uryu ishida",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2352/acc_52.jpg"
-    },
-    {
-        "naziv": "Account#53",
-        "heroji": [
-            "sosuke aizen",
-            "gin ichimaru",
-            "orihime inoue (v2)",
-            "bambietta basterbine",
-            "renji abarai"
-        ],
-        "slika": "accounts/Account%2353/acc_53.jpg"
-    },
-    {
-        "naziv": "Account#54",
-        "heroji": [
-            "sosuke aizen",
-            "orihime inoue",
-            "toshiro hitsugaya"
-        ],
-        "slika": "accounts/Account%2354/acc_54.jpg"
-    },
-    {
-        "naziv": "Account#55",
-        "heroji": [
-            "sosuke aizen",
-            "yasutora sado",
-            "yoruichi shihoin",
-            "rukia kuchiki (v2)",
-            "renji abarai"
-        ],
-        "slika": "accounts/Account%2355/acc_55.jpg"
-    },
-    {
-        "naziv": "Account#56",
-        "heroji": [
-            "sosuke aizen",
-            "rukia kuchiki (winter 2026)",
-            "soi fon",
-            "mayuri kurotsuchi",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2356/acc_56.jpg"
-    },
-    {
-        "naziv": "Account#57",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "yasutora sado",
-            "renji abarai"
-        ],
-        "slika": "accounts/Account%2357/acc_57.jpg"
-    },
-    {
-        "naziv": "Account#58",
-        "heroji": [
-            "sosuke aizen",
-            "gin ichimaru",
-            "orihime inoue",
-            "rangiku matsumoto (v2)",
-            "toshiro hitsugaya"
-        ],
-        "slika": "accounts/Account%2358/acc_58.jpg"
-    },
-    {
-        "naziv": "Account#59",
-        "heroji": [
-            "sosuke aizen",
-            "toshiro hitsugaya",
-            "mayuri kurotsuchi",
-            "rukia kuchiki",
-            "byakuya kuchiki"
-        ],
-        "slika": "accounts/Account%2359/acc_59.jpg"
-    },
-    {
-        "naziv": "Account#60",
-        "heroji": [
-            "sosuke aizen",
-            "ulquiorra shifar",
-            "gin ichimaru",
-            "mayuri kurotsuchi",
-            "grimmjow jaegerjaquez",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2360/acc_60.jpg"
-    },
-    {
-        "naziv": "Account#62",
-        "heroji": [
-            "sosuke aizen",
-            "toshiro hitsugaya (winter 2026)",
-            "gin ichimaru",
-            "rangiku matsumoto (v2)",
-            "renji abarai (v2)",
-            "grimmjow jaegerjaquez",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2362/acc_62.jpg"
-    },
-    {
-        "naziv": "Account#63",
-        "heroji": [
-            "sosuke aizen",
-            "gin ichimaru",
-            "yasutora sado",
-            "byakuya kuchiki"
-        ],
-        "slika": "accounts/Account%2363/acc_63.jpg"
-    },
-    {
-        "naziv": "Account#64",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "orihime inoue",
-            "rukia kuchiki",
-            "grimmjow jaegerjaquez"
-        ],
-        "slika": "accounts/Account%2364/acc_64.jpg"
-    },
-    {
-        "naziv": "Account#65",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "mayuri kurotsuchi",
-            "grimmjow jaegerjaquez"
-        ],
-        "slika": "accounts/Account%2365/acc_65.jpg"
-    },
-    {
-        "naziv": "Account#66",
-        "heroji": [
-            "sosuke aizen",
-            "yasutora sado",
-            "toshiro hitsugaya (v2)",
-            "rukia kuchiki",
-            "byakuya kuchiki"
-        ],
-        "slika": "accounts/Account%2366/acc_66.jpg"
-    },
-    {
-        "naziv": "Account#67",
-        "heroji": [
-            "sosuke aizen",
-            "bambietta basterbine",
-            "rukia kuchiki",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2367/acc_67.jpg"
-    },
-    {
-        "naziv": "Account#68",
-        "heroji": [
-            "sosuke aizen",
-            "rukia kuchiki (winter 2026)",
-            "yasutora sado (v2)",
-            "toshiro hitsugaya"
-        ],
-        "slika": "accounts/Account%2368/acc_68.jpg"
-    },
-    {
-        "naziv": "Account#69",
-        "heroji": [
-            "sosuke aizen",
-            "soi fon",
-            "grimmjow jaegerjaquez",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2369/acc_69.jpg"
-    },
-    {
-        "naziv": "Account#70",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "ulquiorra shifar",
-            "rangiku matsumoto (v2)",
-            "mayuri kurotsuchi",
-            "byakuya kuchiki"
-        ],
-        "slika": "accounts/Account%2370/acc_70.jpg"
-    },
-    {
-        "naziv": "Account#71",
-        "heroji": [
-            "yoruichi shihoin",
-            "rukia kuchiki",
-            "byakuya kuchiki",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2371/acc_71.jpg"
-    },
-    {
-        "naziv": "Account#72",
-        "heroji": [
-            "sosuke aizen",
-            "gin ichimaru",
-            "rangiku matsumoto (v2)",
-            "yoruichi shihoin",
-            "uryu ishida"
-        ],
-        "slika": "accounts/Account%2372/acc_72.jpg"
-    },
-    {
-        "naziv": "Account#73",
-        "heroji": [
-            "sosuke aizen",
-            "soi fon (v2)",
-            "rangiku matsumoto (v2)",
-            "mayuri kurotsuchi"
-        ],
-        "slika": "accounts/Account%2373/acc_73.jpg"
-    },
-    {
-        "naziv": "Account#74",
-        "heroji": [
-            "sosuke aizen",
-            "ulquiorra shifar",
-            "toshiro hitsugaya (winter 2026)",
-            "bambietta basterbine",
-            "grimmjow jaegerjaquez"
-        ],
-        "slika": "accounts/Account%2374/acc_74.jpg"
-    },
-    {
-        "naziv": "Account#75",
-        "heroji": [
-            "orihime inoue",
-            "kisuke urahara",
-            "rangiku matsumoto",
-            "bambietta basterbine (v2)",
-            "mayuri kurotsuchi",
-            "rukia kuchiki",
-            "byakuya kuchiki"
-        ],
-        "slika": "accounts/Account%2375/acc_75.jpg"
-    },
-    {
-        "naziv": "Account#76",
-        "heroji": [
-            "sosuke aizen",
-            "shinji hirako",
-            "yasutora sado",
-            "toshiro hitsugaya",
-            "rukia kuchiki",
-            "byakuya kuchiki"
-        ],
-        "slika": "accounts/Account%2376/acc_76.jpg"
-    },
-    {
-        "naziv": "Account#77",
-        "heroji": [
-            "sosuke aizen",
-            "shinji hirako",
-            "yasutora sado",
-            "rangiku matsumoto (v2)",
-            "yoruichi shihoin (v2)",
-            "renji abarai"
-        ],
-        "slika": "accounts/Account%2377/acc_77.jpg"
-    },
-    {
-        "naziv": "Account#78",
-        "heroji": [
-            "sosuke aizen",
-            "ulquiorra shifar",
-            "yoruichi shihoin",
-            "rukia kuchiki"
-        ],
-        "slika": "accounts/Account%2378/acc_78.jpg"
-    },
-    {
-        "naziv": "Account#79",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "soi fon",
-            "rangiku matsumoto (v2)",
-            "uryu ishida",
-            "renji abarai"
-        ],
-        "slika": "accounts/Account%2379/acc_79.jpg"
-    },
-    {
-        "naziv": "Account#81",
-        "heroji": [
-            "sosuke aizen",
-            "mayuri kurotsuchi",
-            "rukia kuchiki",
-            "renji abarai"
-        ],
-        "slika": "accounts/Account%2381/acc_81.jpg"
-    },
-    {
-        "naziv": "Account#82",
-        "heroji": [
-            "sosuke aizen",
-            "bambietta basterbine",
-            "grimmjow jaegerjaquez"
-        ],
-        "slika": "accounts/Account%2382/acc_82.jpg"
-    },
-    {
-        "naziv": "Account#83",
-        "heroji": [
-            "sosuke aizen",
-            "kisuke urahara",
-            "grimmjow jaegerjaquez",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2383/acc_83.jpg"
-    },
-    {
-        "naziv": "Account#84",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "soi fon",
-            "gin ichimaru",
-            "byakuya kuchiki",
-            "renji abarai",
-            "grimmjow jaegerjaquez (v2)"
-        ],
-        "slika": "accounts/Account%2384/acc_84.jpg"
-    },
-    {
-        "naziv": "Account#85",
-        "heroji": [
-            "sosuke aizen",
-            "soi fon",
-            "yoruichi shihoin",
-            "mayuri kurotsuchi"
-        ],
-        "slika": "accounts/Account%2385/acc_85.jpg"
-    },
-    {
-        "naziv": "Account#86",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "bambietta basterbine",
-            "byakuya kuchiki",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2386/acc_86.jpg"
-    },
-    {
-        "naziv": "Account#87",
-        "heroji": [
-            "sosuke aizen",
-            "yoruichi shihoin",
-            "renji abarai"
-        ],
-        "slika": "accounts/Account%2387/acc_87.jpg"
-    },
-    {
-        "naziv": "Account#88",
-        "heroji": [
-            "sosuke aizen",
-            "bambietta basterbine (v2)",
-            "rukia kuchiki"
-        ],
-        "slika": "accounts/Account%2388/acc_88.jpg"
-    },
-    {
-        "naziv": "Account#89",
-        "heroji": [
-            "sosuke aizen",
-            "yasutora sado",
-            "grimmjow jaegerjaquez"
-        ],
-        "slika": "accounts/Account%2389/acc_89.jpg"
-    },
-    {
-        "naziv": "Account#90",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "gin ichimaru",
-            "yasutora sado",
-            "uryu ishida",
-            "rukia kuchiki"
-        ],
-        "slika": "accounts/Account%2390/acc_90.jpg"
-    },
-    {
-        "naziv": "Account#91",
-        "heroji": [
-            "sosuke aizen",
-            "gin ichimaru",
-            "shinji hirako",
-            "orihime inoue",
-            "rangiku matsumoto (v2)",
-            "rukia kuchiki",
-            "byakuya kuchiki"
-        ],
-        "slika": "accounts/Account%2391/acc_91.jpg"
-    },
-    {
-        "naziv": "Account#92",
-        "heroji": [
-            "sosuke aizen (v2)",
-            "rukia kuchiki (winter 2026)",
-            "orihime inoue",
-            "rukia kuchiki"
-        ],
-        "slika": "accounts/Account%2392/acc_92.jpg"
-    },
-    {
-        "naziv": "Account#93",
-        "heroji": [
-            "sosuke aizen",
-            "gin ichimaru",
-            "uryu ishida",
-            "ichigo kurosaki"
-        ],
-        "slika": "accounts/Account%2393/acc_93.jpg"
-    },
-    {
-        "naziv": "Account#94",
-        "heroji": [
-            "sosuke aizen",
-            "uryu ishida",
-            "mayuri kurotsuchi (v2)",
-            "byakuya kuchiki"
-        ],
-        "slika": "accounts/Account%2394/acc_94.jpg"
-    },
-    {
-        "naziv": "Account#95",
-        "heroji": [
-            "sosuke aizen",
-            "shinji hirako",
-            "toshiro hitsugaya",
-            "yoruichi shihoin",
-            "renji abarai"
-        ],
-        "slika": "accounts/Account%2395/acc_95.jpg"
-    },
-    {
-        "naziv": "Account#96",
-        "heroji": [
-            "sosuke aizen",
-            "ulquiorra shifar",
-            "toshiro hitsugaya",
-            "grimmjow jaegerjaquez"
-        ],
-        "slika": "accounts/Account%2396/acc_96.jpg"
-    },
-    {
-        "naziv": "Account#97",
-        "heroji": [
-            "sosuke aizen",
-            "shinji hirako",
-            "yasutora sado",
-            "yoruichi shihoin",
-            "grimmjow jaegerjaquez"
-        ],
-        "slika": "accounts/Account%2397/acc_97.jpg"
-    },
-    {
-        "naziv": "Account#98",
-        "heroji": [
-            "sosuke aizen",
-            "shinji hirako",
-            "yoruichi shihoin",
-            "uryu ishida"
-        ],
-        "slika": "accounts/Account%2398/acc_98.jpg"
-    },
-    {
-        "naziv": "Account#99",
-        "heroji": [
-            "sosuke aizen",
-            "uryu ishida",
-            "bambietta basterbine",
-            "renji abarai",
-            "grimmjow jaegerjaquez"
-        ],
-        "slika": "accounts/Account%2399/acc_99.jpg"
-    },
-    {
-        "naziv": "Account#100",
-        "heroji": [
-            "sosuke aizen",
-            "toshiro hitsugaya (winter 2026)",
-            "gin ichimaru",
-            "yoruichi shihoin",
-            "rukia kuchiki"
-        ],
-        "slika": "accounts/Account%23100/acc_100.jpg"
-    }
-];
-  // Nalog se smatra prodatim kada njegova GitHub slika ne postoji.
-  // Status se provjerava iznova pri svakom otvaranju stranice.
-  const OBRISANE_SLIKE = new Set();
-  const VERZIJA_SLIKA = Date.now();
-  const KORAK_PRIKAZA = 20;
-  let prikazanoDoSada = 0;
-  let trenutniRezultati = [];
-  let odabrani = new Set();
-  let provjeraSlikaZavrsena = false;
-
-  function slikaSaVerzijom(src) {
-    return src + (src.includes('?') ? '&' : '?') + 'v=' + VERZIJA_SLIKA;
+  // Keep known character variants (Smart, Cute, etc.) as a separate badge;
+  // remove other parenthetical notes such as "(ne citaj)".
+  const HERO_VARIANTS = new Set(["smart", "aggressive", "cute", "shy", "comical", "clever", "cute / aggressive"]);
+  function formatHeroName(value) {
+    const raw = String(value || "").trim();
+    const variantMatch = raw.match(/\(([^()]*)\)\s*$/);
+    const candidate = variantMatch ? variantMatch[1].trim() : "";
+    const variant = HERO_VARIANTS.has(candidate.toLowerCase()) ? candidate : "";
+    const withoutParentheses = raw.replace(/\s*\([^)]*\)/g, "").replace(/\s{2,}/g, " ").trim();
+    const parts = withoutParentheses.split(/\s+-\s+/, 2);
+    return { character: parts[0] || "", title: parts[1] || "", variant };
+  }
+  function cleanHeroName(value) {
+    const formatted = formatHeroName(value);
+    return [formatted.character, formatted.title].filter(Boolean).join(" - ");
   }
 
-  // Heroji se ucitavaju iz heroes/heroes.txt. Ako je HTML otvoren direktno
-  // preko file:// ili TXT nije dostupan, koristi se originalna lista kao fallback.
-  const HEROJI_REZERVA = [
-  {
-    "ime": "Sosuke Aizen",
-    "slika": "heroes/hero_0.jpg"
-  },
-  {
-    "ime": "Gin Ichimaru",
-    "slika": "heroes/hero_2.jpg"
-  },
-  {
-    "ime": "Uryu Ishida",
-    "slika": "heroes/hero_5.jpg"
-  },
-  {
-    "ime": "Yoruichi Shihoin",
-    "slika": "heroes/hero_6.jpg"
-  },
-  {
-    "ime": "Bambietta Basterbine",
-    "slika": "heroes/hero_7.jpg"
-  },
-  {
-    "ime": "Grimmjow Jaegerjaquez",
-    "slika": "heroes/hero_8.jpg"
-  },
-  {
-    "ime": "Toshiro Hitsugaya",
-    "slika": "heroes/hero_9.jpg"
-  },
-  {
-    "ime": "Rukia Kuchiki",
-    "slika": "heroes/hero_10.jpg"
-  },
-  {
-    "ime": "Byakuya Kuchiki",
-    "slika": "heroes/hero_11.jpg"
-  },
-  {
-    "ime": "Renji Abarai",
-    "slika": "heroes/hero_12.jpg"
-  },
-  {
-    "ime": "Ichigo Kurosaki",
-    "slika": "heroes/hero_13.jpg"
-  },
-  {
-    "ime": "Mayuri Kurotsuchi",
-    "slika": "heroes/hero_14.jpg"
-  },
-  {
-    "ime": "Orihime Inoue",
-    "slika": "heroes/hero_15.jpg"
-  },
-  {
-    "ime": "Rangiku Matsumoto",
-    "slika": "heroes/hero_16.jpg"
-  },
-  {
-    "ime": "Yasutora Sado",
-    "slika": "heroes/hero_4.jpg"
-  },
-  {
-    "ime": "Kisuke Urahara",
-    "slika": "heroes/hero_26.jpg"
-  },
-  {
-    "ime": "Shinji Hirako",
-    "slika": "heroes/hero_27.jpg"
-  },
-  {
-    "ime": "Soi Fon",
-    "slika": "heroes/hero_28.jpg"
-  },
-  {
-    "ime": "Ulquiorra Shifar",
-    "slika": "heroes/hero_33.jpg"
-  },
-  {
-    "ime": "Toshiro Hitsugaya (Winter 2026)",
-    "slika": "heroes/hero_32.jpg"
-  },
-  {
-    "ime": "Rukia Kuchiki (Winter 2026)",
-    "slika": "heroes/hero_34.jpg"
-  },
-  {
-    "ime": "Gin Ichimaru (v2)",
-    "slika": "heroes/hero_3.jpg"
-  },
-  {
-    "ime": "Sosuke Aizen (v2)",
-    "slika": "heroes/hero_1.jpg"
-  },
-  {
-    "ime": "Toshiro Hitsugaya (v2)",
-    "slika": "heroes/hero_17.jpg"
-  },
-  {
-    "ime": "Orihime Inoue (v2)",
-    "slika": "heroes/hero_18.jpg"
-  },
-  {
-    "ime": "Ichigo Kurosaki (v2)",
-    "slika": "heroes/hero_19.jpg"
-  },
-  {
-    "ime": "Rangiku Matsumoto (v2)",
-    "slika": "heroes/hero_20.jpg"
-  },
-  {
-    "ime": "Bambietta Basterbine (v2)",
-    "slika": "heroes/hero_21.jpg"
-  },
-  {
-    "ime": "Rukia Kuchiki (v2)",
-    "slika": "heroes/hero_22.jpg"
-  },
-  {
-    "ime": "Renji Abarai (v2)",
-    "slika": "heroes/hero_23.jpg"
-  },
-  {
-    "ime": "Grimmjow Jaegerjaquez (v2)",
-    "slika": "heroes/hero_24.jpg"
-  },
-  {
-    "ime": "Yasutora Sado (v2)",
-    "slika": "heroes/hero_25.jpg"
-  },
-  {
-    "ime": "Soi Fon (v2)",
-    "slika": "heroes/hero_29.jpg"
-  },
-  {
-    "ime": "Yoruichi Shihoin (v2)",
-    "slika": "heroes/hero_30.jpg"
-  },
-  {
-    "ime": "Mayuri Kurotsuchi (v2)",
-    "slika": "heroes/hero_31.jpg"
-  },
-  {
-    "ime": "Ulquiorra Shifar (v2)",
-    "slika": "heroes/hero_35.jpg"
-  }
-];
-
-  function prikaziHeroje(lista) {
-    const grid = document.getElementById('heroes');
-    if (!grid) return;
-    grid.innerHTML = '';
-    lista.forEach(hero => {
-      const card = document.createElement('div');
-      card.className = 'hero-card';
-      card.title = hero.ime;
-      card.innerHTML = `<img src="${hero.slika}" alt="${hero.ime}" onerror="this.style.visibility='hidden'"><div class="hero-name-label">${hero.ime}</div><div class="cb-area"><div class="cb"></div></div>`;
-      card.onclick = () => {
-        const k = hero.ime.toLowerCase();
-        if (odabrani.has(k)) {
-          odabrani.delete(k);
-          card.classList.remove('active');
-        } else {
-          odabrani.add(k);
-          card.classList.add('active');
+  // Supports hero_1 = Name, hero_1: Name, 1 = Name, or one name per line.
+  function parseHeroNames(content) {
+    const names = new Map();
+    const lines = content.replace(/^\uFEFF/, "").split(/\r?\n/);
+    let sequentialNumber = 0;
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line || line.startsWith("#") || line.startsWith("//")) continue;
+      const match = line.match(/^(?:hero[_ -]?)?(\d+)\s*(?:=|:|\t|\s-\s)\s*(.*?)\s*$/i);
+      if (match) {
+        const number = Number(match[1]);
+        const name = cleanHeroName(match[2]);
+        if (number >= 1 && name) names.set(number, name);
+      } else {
+        if (/^(heroji|heroes|hero names)$/i.test(line)) continue;
+        const name = cleanHeroName(line);
+        if (name) {
+          sequentialNumber += 1;
+          names.set(sequentialNumber, name);
         }
-        filtriraj();
-        setTimeout(azurirajStatusBrojac, 50);
-      };
-      grid.appendChild(card);
-    });
+      }
+    }
+    return names;
   }
 
-  async function ucitajHeroje() {
-    const moguciPutevi = ['heroes/heroes.txt', './heroes/heroes.txt', '../heroes/heroes.txt', 'starters/heroes/heroes.txt'];
-    let zadnjaGreska = null;
-    for (const putanja of moguciPutevi) {
-      try {
-        const odgovor = await fetch(putanja + '?v=' + Date.now(), { cache: 'no-store' });
-        if (!odgovor.ok) throw new Error('HTTP ' + odgovor.status + ' za ' + putanja);
-        const tekst = await odgovor.text();
-        const prefiksSlike = putanja.substring(0, putanja.lastIndexOf('/') + 1);
-        const ucitani = tekst.split(/\r?\n/)
-          .map(linija => linija.trim())
-          .filter(linija => linija && !linija.startsWith('#'))
-          .map(linija => {
-            const match = linija.match(/^(hero_\d+)\s*=\s*(.+)$/i);
-            if (!match) return null;
-            return { id: match[1], ime: match[2].trim(), slika: prefiksSlike + match[1] + '.jpg' };
-          })
-          .filter(Boolean)
-          .sort((a, b) => Number(a.id.match(/\d+/)[0]) - Number(b.id.match(/\d+/)[0]));
-        if (!ucitani.length) throw new Error('Nema validnih hero zapisa u ' + putanja);
-        HEROJI = ucitani;
-        prikaziHeroje(HEROJI);
+  function applyHeroNames(names) {
+    grid.querySelectorAll(".hero-name-label").forEach(label => {
+      const number = Number(label.dataset.heroNumber);
+      const rawName = names.get(number);
+      const formatted = formatHeroName(rawName);
+      if (!rawName || (!formatted.character && !formatted.title)) {
+        label.textContent = `hero_${number}`;
+        label.setAttribute("aria-label", `hero_${number}`);
         return;
-      } catch (error) { zadnjaGreska = error; }
-    }
-    console.warn('heroes.txt nije dostupan; prikazuje se rezervna lista.', zadnjaGreska);
-    HEROJI = HEROJI_REZERVA;
-    prikaziHeroje(HEROJI);
-  }
-
-  ucitajHeroje();
-
-  function azurirajStatusBrojac() {
-    const status = document.getElementById('status');
-    if (!status) return;
-    const ukupnoAktivnih = NALOZI.filter(x => !OBRISANE_SLIKE.has(x.naziv)).length;
-    if (odabrani.size > 0) {
-      const br = trenutniRezultati.filter(x => !OBRISANE_SLIKE.has(x.naziv)).length;
-      status.innerHTML = `<span>Showing ${br} of ${ukupnoAktivnih} accounts</span> <button class="reset-btn" onclick="ponistiFilter()">&#10005; CLEAR FILTER</button>`;
-    } else {
-      status.innerHTML = `<span>Showing all ${ukupnoAktivnih} accounts</span>`;
-    }
-  }
-
-  function obrisiNestaliNalog(imgEl, nazivNaloga) {
-    if (!OBRISANE_SLIKE.has(nazivNaloga)) {
-      OBRISANE_SLIKE.add(nazivNaloga);
-      // Nema sessionStorage: pri svakom novom otvaranju ponovo provjeravamo GitHub.
-      azurirajStatusBrojac();
-    }
-    if (imgEl) {
-      const kartica = imgEl.closest('.acc');
-      if (kartica) kartica.remove();
-    }
-  }
-
-  function dodajSljedecuGrupu() {
-    const lista = document.getElementById('accounts');
-    const kraj = Math.min(prikazanoDoSada + KORAK_PRIKAZA, trenutniRezultati.length);
-    const fragment = document.createDocumentFragment();
-
-    for (let i = prikazanoDoSada; i < kraj; i++) {
-      const a = trenutniRezultati[i];
-      if (OBRISANE_SLIKE.has(a.naziv)) continue;
-      const div = document.createElement('div');
-      div.className = 'acc';
-      div.innerHTML = `<div class="acc-title"><span>${a.naziv}</span><span class="acc-price-badge">15 Euro</span></div><img src="${slikaSaVerzijom(a.slika)}" loading="lazy" decoding="async" onerror="obrisiNestaliNalog(this, '${a.naziv}')">`;
-      fragment.appendChild(div);
-    }
-
-    lista.appendChild(fragment);
-    prikazanoDoSada = kraj;
-  }
-
-  function filtriraj() {
-    // Ne prikazuj nijedan nalog dok se ne zavrsi provjera svih account slika.
-    if (!provjeraSlikaZavrsena) return;
-    const lista = document.getElementById('accounts');
-    lista.innerHTML = '';
-    prikazanoDoSada = 0;
-
-    trenutniRezultati = NALOZI.filter(a => {
-      if (OBRISANE_SLIKE.has(a.naziv)) return false;
-      for (let t of odabrani) {
-        if (!a.heroji.includes(t)) return false;
       }
-      return true;
+      label.replaceChildren();
+      const character = document.createElement("span");
+      character.className = "hero-name-character";
+      character.textContent = formatted.character;
+      label.appendChild(character);
+      if (formatted.title) {
+        const title = document.createElement("span");
+        title.className = "hero-name-title";
+        title.textContent = formatted.title;
+        label.appendChild(title);
+      }
+      if (formatted.variant) {
+        const variant = document.createElement("span");
+        variant.className = "hero-name-variant";
+        variant.textContent = formatted.variant;
+        label.appendChild(variant);
+      }
+      label.setAttribute("aria-label", [formatted.character, formatted.title, formatted.variant].filter(Boolean).join(" - "));
     });
-
-    azurirajStatusBrojac();
-    dodajSljedecuGrupu();
   }
 
-  function ponistiFilter() {
-    odabrani.clear();
-    document.querySelectorAll('.hero-card.active').forEach(c => c.classList.remove('active'));
-    filtriraj();
-  }
-
-  window.addEventListener('scroll', () => {
-    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 600) {
-      if (prikazanoDoSada < trenutniRezultati.length) {
-        dodajSljedecuGrupu();
+  function addManualHeroesFileLoader() {
+    if (document.getElementById("heroesTxtManualLoader")) return;
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 14px;";
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".txt,text/plain";
+    input.id = "heroesTxtManualLoader";
+    input.style.cssText = "position:absolute;width:1px;height:1px;opacity:0;";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "📄 Učitaj heroes.txt";
+    button.style.cssText = "padding:8px 14px;border:1px solid #9b59ff;border-radius:8px;background:#21132f;color:#fff;font-weight:700;cursor:pointer;";
+    const status = document.createElement("span");
+    status.style.cssText = "color:#c9b6e8;font-size:12px;";
+    status.textContent = "Odaberi heroes.txt ako automatsko čitanje nije dostupno.";
+    button.addEventListener("click", () => input.click());
+    input.addEventListener("change", async () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try {
+        const names = parseHeroNames(await file.text());
+        applyHeroNames(names);
+        status.textContent = `Učitano ${names.size} imena iz ${file.name}`;
+      } catch (error) {
+        status.textContent = "Greška pri čitanju TXT fajla.";
+        console.error(error);
       }
+    });
+    wrap.append(button, input, status);
+    grid.parentNode.insertBefore(wrap, grid);
+  }
+
+  async function loadHeroNames() {
+    // Use the embedded heroes.txt as the single source of truth for names and order.
+    const names = parseHeroNames(EMBEDDED_HEROES_TXT);
+    console.info(`Loaded ${names.size} hero name(s) from embedded heroes.txt`);
+    return names;
+  }
+
+  function findHeroImage(number) {
+    return new Promise(resolve => {
+      let extensionIndex = 0;
+      const tryNext = () => {
+        if (extensionIndex >= HERO_EXTENSIONS.length) {
+          resolve(null);
+          return;
+        }
+        const src = `${HERO_FOLDER}hero_${number}.${HERO_EXTENSIONS[extensionIndex++]}`;
+        const image = new Image();
+        image.onload = () => resolve(src);
+        image.onerror = tryNext;
+        image.src = src;
+      };
+      tryNext();
+    });
+  }
+
+  function createHeroCard(number, src, heroNames) {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "hero-card";
+    card.setAttribute("aria-pressed", "false");
+    card.setAttribute("aria-label", `Hero ${number}`);
+
+    const image = document.createElement("img");
+    image.src = src;
+    image.alt = `Hero ${number}`;
+    image.loading = "lazy";
+    image.decoding = "async";
+
+    const checkArea = document.createElement("span");
+    checkArea.className = "cb-area";
+    const check = document.createElement("span");
+    check.className = "cb";
+    check.setAttribute("aria-hidden", "true");
+    checkArea.appendChild(check);
+
+    // Show the real name from heroji.txt when available; otherwise show the file ID.
+    const heroLabel = document.createElement("span");
+    heroLabel.className = "hero-name-label";
+    heroLabel.dataset.heroNumber = String(number);
+    const rawName = heroNames.get(number);
+    const formatted = formatHeroName(rawName);
+    if (!rawName || (!formatted.character && !formatted.title)) {
+      heroLabel.textContent = `hero_${number}`;
+      heroLabel.setAttribute("aria-label", `hero_${number}`);
+    } else {
+      const character = document.createElement("span");
+      character.className = "hero-name-character";
+      character.textContent = formatted.character;
+      heroLabel.appendChild(character);
+      if (formatted.title) {
+        const title = document.createElement("span");
+        title.className = "hero-name-title";
+        title.textContent = formatted.title;
+        heroLabel.appendChild(title);
+      }
+      if (formatted.variant) {
+        const variant = document.createElement("span");
+        variant.className = "hero-name-variant";
+        variant.textContent = formatted.variant;
+        heroLabel.appendChild(variant);
+      }
+      heroLabel.setAttribute("aria-label", [formatted.character, formatted.title, formatted.variant].filter(Boolean).join(" - "));
     }
-  });
 
-  // Provjeri sve account slike prije prvog prikaza. Ista URL verzija se
-  // koristi i pri prikazu kartica, tako da se ne prikaze stari/broken cache.
-  document.getElementById('status').textContent = 'Checking account images...';
-  Promise.all(NALOZI.map(a => new Promise(resolve => {
-    const testImg = new Image();
-    testImg.onload = () => resolve(true);
-    testImg.onerror = () => {
-      OBRISANE_SLIKE.add(a.naziv);
-      resolve(false);
-    };
-    testImg.src = slikaSaVerzijom(a.slika);
-  }))).then(() => {
-    provjeraSlikaZavrsena = true;
-    filtriraj();
-  });
+    card.append(image, checkArea, heroLabel);
+    card.dataset.heroId = String(number);
+    card.addEventListener("click", () => {
+      const active = card.classList.toggle("active");
+      card.setAttribute("aria-pressed", String(active));
+      // Keep selected hero IDs in the same visual order as heroes.txt.
+      const selected = Array.from(grid.querySelectorAll(".hero-card.active"))
+        .map(item => Number(item.dataset.heroId));
+      window.dispatchEvent(new CustomEvent("muvluv:hero-filter-change", {
+        detail: { selected }
+      }));
+    });
+    return card;
+  }
 
+  async function loadHeroes() {
+    const heroNames = await loadHeroNames();
+    // Probe all hero numbers concurrently instead of waiting for each hero
+    // before starting the next one. Promise.all preserves numeric display order.
+    const results = await Promise.all(
+      Array.from({ length: HERO_COUNT }, (_, index) => {
+        const number = index + 1;
+        return findHeroImage(number).then(src => ({ number, src }));
+      })
+    );
 
+    // Build a lookup by original hero number, then append cards in the exact
+    // insertion order of heroes.txt. Map preserves the TXT line order.
+    const resultByNumber = new Map(results.map(item => [item.number, item]));
+    const orderedNumbers = Array.from(heroNames.keys());
+    // Keep any image IDs absent from heroes.txt at the end, without renumbering.
+    for (let number = 1; number <= HERO_COUNT; number++) {
+      if (!heroNames.has(number)) orderedNumbers.push(number);
+    }
+
+    const fragment = document.createDocumentFragment();
+    for (const number of orderedNumbers) {
+      const item = resultByNumber.get(number);
+      if (!item || !item.src) {
+        console.warn(`Hero image not found: hero_${number} (png/jpg/jpeg/webp)`);
+        continue;
+      }
+      fragment.appendChild(createHeroCard(number, item.src, heroNames));
+    }
+    grid.replaceChildren(fragment);
+  }
+
+  loadHeroes().catch(error => console.error("Hero loading failed:", error));
+})();
 </script>
+
+<script>
+(() => {
+  "use strict";
+
+  // HTML file should sit next to the "accounts" folder.
+  // Each account folder contains its three images: accounts/Account#1/acc_1.jpg, etc.
+  const ACCOUNT_FOLDER = "accounts/";
+  const BATCH_SIZE = 25;
+  const accountList = document.getElementById("accounts");
+  // Exact account-to-hero matches from the verified SSR anchor scan (27 Dec 2026).
+  const ACCOUNT_HEROES = {"1":[1,2,21,3,60,4,5,6,7],"2":[20,1,22,57,6,13,53,59,58],"3":[50,70,60,5,25,59,62,29,69],"4":[64,17,10,27,44,39,62,29,68,54],"5":[65,15,27,70,23,57,6,25,53,36,45,59,29,34],"6":[8,2,9,23,13,25,33,59,46,68],"7":[26,72,11,52,25,61,46,34,41,69],"8":[20,47,75,26,64,22,12,49,18,61],"9":[42,35,15,2,21,3,11,53,45,66,69],"10":[8,9,10,11,12,5,13,19,29],"11":[20,16,21,22,23,24,13,18,25,53,68],"12":[26,17,27,12,23,56,28,29,30],"13":[15,48,10,12,60,23,31,32,33,34],"14":[35,15,2,6,32,36,33,37,66,30],"15":[42,14,38,10,5,56,39,37,40,41],"16":[42,17,71,43,44,18,74,45,7,46],"17":[47,14,65,48,4,49,44,32,29],"18":[50,51,9,17,52,53,77,54,41,55],"19":[1,27,23,56,31,52,18,32,39,34,54,55,69],"20":[51,26,10,43,57,39,59,58],"21":[35,75,16,38,60,25,45,61,7,79,55,69],"22":[1,48,11,49,31,13,62,40,54,41],"23":[16,63,1,64,23,18,53,36,59,34,54],"24":[65,15,3,57,39,33,59,62,66,67,19,41],"25":[2,9,21,27,12,53,62,68,54,69],"26":[42,4,77,33,7,19,29,34,69],"27":[20,9,64,49,32,62,68,55],"28":[47,63,8,26,4,49,31,13,45,61,77,39,68,69],"29":[3,22,70,71,24,56,25,33,40,46,34],"30":[16,72,9,3,4,13,44,37],"31":[75,21,64,17,11,24,56,6,18,58],"32":[42,73,11,5,44,18,62,41,55],"33":[16,2,70,71,4,56,49,74,39,46],"34":[75,12,4,23,43,6,18,7,46],"35":[14,71,4,5,43,44,33,59,28],"36":[47,75,15,1,2,48,44,45,37,66],"37":[35,75,12,23,53,33,66,19],"38":[1,22,76,71,52,36,77,33,59,19],"39":[72,21,27,70,6,44,37,7],"40":[50,42,8,5,13,33,37,29,41,69],"41":[75,15,73,71,5,53,7,29,54],"42":[35,47,14,63,26,3,11,4,53,36,37],"43":[20,42,27,12,23,44,36,66,34],"44":[14,21,27,49,6,74,37,54],"45":[51,65,63,64,3,17,56,57,18,46,55],"46":[20,8,17,6,36,54,41,55],"47":[65,16,38,72,48,12,56,44,25,74,66],"48":[35,15,63,73,22,23,57,59,7,69],"49":[42,27,70,44,53,45,77,37],"50":[42,47,75,65,73,49,18,36,66,41,55],"51":[20,65,8,38,27,4,18,55,69],"52":[35,27,12,60,24,36,77,40,58],"53":[20,38,71,6,44,53,61,66,29,41],"54":[65,72,17,27,5,6,13,18,58],"55":[47,14,75,17,74,39,29,55],"56":[72,4,78,18,77,33,62,34],"57":[75,16,21,10,11,31,6,36,77,37,7],"58":[75,3,60,71,74,45,66,40],"59":[42,11,32,7,19,54,41,55,69],"60":[20,75,9,11,60,71,49,31,32,36,77,37,62],"61":[15,16,3,4,57,13,52,77,46],"62":[47,63,23,25,36,40,29,55],"63":[15,9,3,5,44,45,62,40,68],"64":[16,22,53,36,37,58,29,79,30],"65":[14,26,2,21,31,13,74,62,46],"66":[2,3,22,71,24,56,13,53,39,41,55,69],"67":[47,70,23,57,52,53,36,61,66,58],"68":[47,65,73,43,57,6,44,62,55,69],"69":[20,47,72,9,71,56,25,36,77,40],"70":[38,2,48,21,13,25,39,7,58,54],"71":[42,51,38,11,49,25,36,62,46,19],"72":[65,38,72,48,23,31,74,37,40],"73":[50,75,16,8,72,9,48,70,44,29,34],"74":[65,15,17,12,43,31,44,25,53,40,29,34],"75":[20,75,16,8,4,24,13,37,54],"77":[20,75,26,22,12,61,59,62],"78":[9,17,27,4,31,44,61,7,29,34],"79":[42,35,63,8,72,64,57,18,32,34],"80":[64,12,60,71,45,61,7,66,55],"81":[42,51,15,48,64,12,23,18,25,33,59,7],"82":[35,51,56,36,45,40,54,41],"83":[38,11,71,5,13,77,62,7],"84":[63,8,17,71,4,49,53,37,41],"85":[31,44,45,39,7,28,40,69],"86":[47,16,11,71,13,18,36,39,58,69],"87":[20,75,26,73,11,60,74,77,66,69],"88":[51,72,22,60,71,4,24,62,66,58,55],"89":[65,15,2,48,64,10,60,5,13,18,53,55],"90":[1,26,2,72,3,11,18,37,54],"91":[21,64,3,11,57,18,25,33,34],"92":[42,75,9,21,3,12,13,33,29,34,69],"93":[72,60,71,4,36,45,59,37,69],"94":[63,3,56,31,18,62,66,46],"95":[75,63,38,12,70,24,18,36,79],"96":[26,17,56,52,53,39,33,37,68,41],"97":[9,71,13,52,39,37,58,68],"98":[16,9,64,22,4,13,37,46,54],"99":[47,15,38,21,12,60,52,45,39,40,54],"100":[80,64,4,19,16,2,18,17,15,14]};
+  const status = document.getElementById("status");
+  let selectedHeroes = [];
+  let loadedAccounts = 0;
+
+  function applyHeroFilter() {
+    const cards = Array.from(accountList.querySelectorAll(".acc"));
+    let visible = 0;
+    cards.forEach(card => {
+      const heroes = (card.dataset.heroIds || "").split(",").filter(Boolean).map(Number);
+      const matches = selectedHeroes.length === 0 ||
+        selectedHeroes.every(heroId => heroes.includes(heroId));
+      card.hidden = !matches;
+      if (matches) visible++;
+    });
+    status.replaceChildren();
+    const summary = document.createElement("span");
+    summary.textContent = selectedHeroes.length === 0
+      ? `Showing all ${loadedAccounts} accounts`
+      : `Showing ${visible} of ${loadedAccounts} accounts`;
+    status.appendChild(summary);
+    if (selectedHeroes.length) {
+      const reset = document.createElement("button");
+      reset.type = "button";
+      reset.className = "reset-btn";
+      reset.textContent = "Reset Filter";
+      reset.addEventListener("click", () => {
+        document.querySelectorAll("#heroesGrid .hero-card.active").forEach(card => {
+          card.classList.remove("active");
+          card.setAttribute("aria-pressed", "false");
+        });
+        selectedHeroes = [];
+        applyHeroFilter();
+      });
+      status.appendChild(reset);
+    }
+  }
+
+  window.addEventListener("muvluv:hero-filter-change", event => {
+    selectedHeroes = Array.isArray(event.detail?.selected) ? event.detail.selected : [];
+    applyHeroFilter();
+  });
+
+  function checkImage(number) {
+    return new Promise((resolve) => {
+      const image = new Image();
+      const src = `${ACCOUNT_FOLDER}Account%23${number}/acc_${number}.jpg`;
+      image.onload = () => resolve({ number, src, exists: true });
+      image.onerror = () => resolve({ number, src, exists: false });
+      image.src = src + `?v=${Date.now()}`;
+    });
+  }
+
+  function addAccount(account) {
+    const card = document.createElement("article");
+    card.className = "acc";
+    card.dataset.accountNumber = String(account.number);
+    card.dataset.heroIds = (ACCOUNT_HEROES[String(account.number)] || []).join(",");
+
+    const title = document.createElement("div");
+    title.className = "acc-title";
+
+    const accountLabel = document.createElement("span");
+    accountLabel.textContent = `Account #${account.number}`;
+
+    const priceBadge = document.createElement("span");
+    priceBadge.className = "acc-price-badge";
+    priceBadge.textContent = "15 Euro";
+
+    title.append(accountLabel, priceBadge);
+
+    const image = document.createElement("img");
+    image.src = account.src;
+    image.alt = `Muv-Luv account ${account.number}`;
+    image.loading = "lazy";
+    image.decoding = "async";
+
+    const itemButtons = document.createElement("div");
+    itemButtons.className = "account-item-buttons";
+
+    const itemsButton = document.createElement("button");
+    itemsButton.type = "button";
+    itemsButton.className = "account-item-button";
+    itemsButton.textContent = "Items";
+    itemsButton.dataset.accountNumber = account.number;
+
+    itemButtons.append(itemsButton);
+    card.append(title, image, itemButtons);
+    accountList.appendChild(card);
+  }
+
+  async function loadAccounts() {
+    const found = [];
+
+    for (let first = 1; ; first += BATCH_SIZE) {
+      const last = first + BATCH_SIZE - 1;
+      const results = await Promise.all(
+        Array.from({ length: last - first + 1 }, (_, i) => checkImage(first + i))
+      );
+
+      results.filter(item => item.exists).forEach(item => found.push(item));
+
+      // If a whole batch is empty, assume there are no more sequential accounts.
+      if (results.every(item => !item.exists)) break;
+    }
+
+    found.sort((a, b) => a.number - b.number);
+    found.forEach(addAccount);
+
+    loadedAccounts = found.length;
+    if (found.length) {
+      applyHeroFilter();
+    } else {
+      status.textContent = `No account images found. Check folders such as ${ACCOUNT_FOLDER}Account#1/ and the acc_1 image inside each folder.`;
+    }
+  }
+
+  loadAccounts().catch(error => {
+    console.error("Account loading failed:", error);
+    status.textContent = "Could not load account images. Check the accounts folder and file names.";
+  });
+})();
+</script>
+
+
+
+<!-- Consumable / Material item image viewer -->
+<div id="itemImageViewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Account item image preview">
+  <button class="item-viewer-close" type="button" aria-label="Close image">×</button>
+  <button class="item-viewer-nav item-viewer-prev" type="button" aria-label="Previous account">‹</button>
+  <button class="item-viewer-nav item-viewer-next" type="button" aria-label="Next account">›</button>
+  <div class="item-viewer-content">
+    <h2 id="itemViewerTitle">Consumable Items</h2>
+    <button class="item-viewer-back" type="button" id="itemViewerBack">← BACK TO ACCOUNT</button>
+    <img alt="Account item preview" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" />
+  </div>
+</div>
+<script>
+(() => {
+  const viewer = document.getElementById('itemImageViewer');
+  if (!viewer) return;
+
+  const preview = viewer.querySelector('img');
+  const heading = document.getElementById('itemViewerTitle');
+  const prevButton = viewer.querySelector('.item-viewer-prev');
+  const nextButton = viewer.querySelector('.item-viewer-next');
+  const closeButton = viewer.querySelector('.item-viewer-close');
+
+  // Each account has exactly two additional item images in its own Account# folder.
+  const itemImages = [
+    { suffix: 'consumable_items', label: 'Consumable Items' },
+    { suffix: 'material_items', label: 'Material Items' }
+  ];
+  const extensions = ['jpg', 'jpeg', 'png', 'webp'];
+
+  let activeAccount = null;
+  let activeIndex = 0;
+  let requestToken = 0;
+  let touchStartX = 0;
+
+  // Match the account viewer: keep navigation arrows just outside the
+  // actual displayed item image, and place the X beside its upper-right edge.
+  function positionItemControls() {
+    if (window.matchMedia('(max-width: 600px)').matches) {
+      prevButton.style.left = '';
+      nextButton.style.left = '';
+      nextButton.style.right = '';
+      closeButton.style.left = '';
+      closeButton.style.right = '';
+      closeButton.style.top = '';
+      return;
+    }
+    const rect = preview.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const buttonSize = 48;
+    const gap = 7;
+    const centerY = rect.top + rect.height / 2;
+    prevButton.style.position = 'fixed';
+    nextButton.style.position = 'fixed';
+    prevButton.style.left = `${Math.max(4, rect.left - buttonSize - gap)}px`;
+    nextButton.style.left = `${Math.min(window.innerWidth - buttonSize - 4, rect.right + gap)}px`;
+    nextButton.style.right = 'auto';
+    prevButton.style.top = `${centerY}px`;
+    nextButton.style.top = `${centerY}px`;
+    prevButton.style.transform = 'translateY(-50%)';
+    nextButton.style.transform = 'translateY(-50%)';
+
+    const closeLeft = Math.min(window.innerWidth - buttonSize - 8, rect.right + 22);
+    closeButton.style.position = 'fixed';
+    closeButton.style.left = `${Math.max(8, closeLeft)}px`;
+    closeButton.style.right = 'auto';
+    closeButton.style.top = `${Math.max(8, rect.top - 52)}px`;
+  }
+  preview.addEventListener('load', positionItemControls);
+  window.addEventListener('resize', positionItemControls);
+
+  function closeViewer() {
+    requestToken++;
+    viewer.classList.remove('open');
+    viewer.setAttribute('aria-hidden', 'true');
+    preview.removeAttribute('src');
+    document.body.style.overflow = '';
+  }
+
+  function findImage(accountNumber, suffix) {
+    const base = `accounts/Account%23${accountNumber}/acc_${accountNumber}_${suffix}`;
+    return new Promise(resolve => {
+      let extIndex = 0;
+      function tryNext() {
+        if (extIndex >= extensions.length) {
+          resolve(null);
+          return;
+        }
+        const url = `${base}.${extensions[extIndex++]}`;
+        const testImage = new Image();
+        testImage.onload = () => resolve(url);
+        testImage.onerror = tryNext;
+        testImage.src = `${url}?v=${Date.now()}`;
+      }
+      tryNext();
+    });
+  }
+
+  function updateNavigation() {
+    // Circular navigation: both arrows remain active and wrap around.
+    prevButton.disabled = false;
+    nextButton.disabled = false;
+  }
+
+  async function showCurrentImage() {
+    if (activeAccount === null) return;
+    const token = ++requestToken;
+    const item = itemImages[activeIndex];
+
+    heading.textContent = `Account #${activeAccount} — ${item.label} (${activeIndex + 1}/2)`;
+    preview.alt = `${item.label} for Account #${activeAccount}`;
+    preview.removeAttribute('src');
+    updateNavigation();
+
+    const imageUrl = await findImage(activeAccount, item.suffix);
+    if (token !== requestToken || !viewer.classList.contains('open')) return;
+
+    if (imageUrl) {
+      preview.src = imageUrl;
+      requestAnimationFrame(positionItemControls);
+    } else {
+      heading.textContent = `Account #${activeAccount} — ${item.label} (image not found)`;
+    }
+  }
+
+  function moveImage(direction) {
+    // With two images: first -> right -> second -> right -> first.
+    activeIndex = (activeIndex + direction + itemImages.length) % itemImages.length;
+    showCurrentImage();
+  }
+
+  document.addEventListener('click', event => {
+    const button = event.target.closest('.account-item-button');
+    if (!button) return;
+
+    activeAccount = Number(button.dataset.accountNumber);
+    if (!Number.isFinite(activeAccount)) return;
+
+    activeIndex = 0;
+    viewer.classList.add('open');
+    viewer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    showCurrentImage();
+  });
+
+  const backButton = document.getElementById('itemViewerBack');
+  if (backButton) {
+    backButton.addEventListener('click', () => {
+      const accountToReturn = activeAccount;
+      closeViewer();
+      if (accountToReturn !== null && typeof window.openAccountViewerForNumber === 'function') {
+        window.openAccountViewerForNumber(accountToReturn);
+      }
+    });
+  }
+
+  prevButton.addEventListener('click', () => moveImage(-1));
+  nextButton.addEventListener('click', () => moveImage(1));
+  closeButton.addEventListener('click', closeViewer);
+
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) closeViewer();
+  });
+
+  document.addEventListener('keydown', event => {
+    if (!viewer.classList.contains('open')) return;
+    if (event.key === 'Escape') closeViewer();
+    else if (event.key === 'ArrowLeft') moveImage(-1);
+    else if (event.key === 'ArrowRight') moveImage(1);
+  });
+
+  viewer.addEventListener('touchstart', event => {
+    if (event.touches.length === 1) touchStartX = event.touches[0].clientX;
+  }, { passive: true });
+
+  viewer.addEventListener('touchend', event => {
+    if (!viewer.classList.contains('open') || !touchStartX || !event.changedTouches.length) return;
+    const deltaX = event.changedTouches[0].clientX - touchStartX;
+    touchStartX = 0;
+    if (Math.abs(deltaX) > 55) moveImage(deltaX < 0 ? 1 : -1);
+  }, { passive: true });
+})();
+</script>
+
+<!-- Tawk.to live chat restored -->
+<script>
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/6af60c7fe84c933e6cc13678/1k78i1khn';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();
+</script>
+<!-- Back-to-top button: styling and scroll target adapted from supplied reference -->
+<button type="button" class="back-to-top" id="topBtn" aria-label="Back to top">▲ Top</button>
+
+<script>
+(function () {
+  const btn = document.getElementById('topBtn');
+  if (!btn) return;
+  function updateBackToTop() {
+    btn.classList.toggle('show', window.scrollY > 450);
+  }
+  window.addEventListener('scroll', updateBackToTop, { passive: true });
+  updateBackToTop();
+  btn.addEventListener('click', function () {
+    const panel = document.querySelector('.bleach-panel');
+    if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+
+<!-- Account image viewer -->
+
+<div id="accountImageViewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Account image preview">
+  <button class="viewer-btn viewer-close" type="button" aria-label="Close image">×</button>
+  <button class="viewer-btn viewer-prev" type="button" aria-label="Previous account">‹</button>
+  <button class="viewer-btn viewer-next" type="button" aria-label="Next account">›</button>
+  <div class="viewer-content">
+    <h2 class="viewer-title" id="accountViewerTitle">Account #1</h2>
+    <button class="viewer-items-btn" type="button" id="accountViewerItemsBtn">OPEN ITEMS</button>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Enlarged account image">
+  </div>
+</div>
+<script>
+(function(){
+  const viewer = document.getElementById('accountImageViewer');
+  if (!viewer) return;
+
+  const preview = viewer.querySelector('img');
+  const title = document.getElementById('accountViewerTitle');
+  const itemsButton = document.getElementById('accountViewerItemsBtn');
+  const prevArrow = viewer.querySelector('.viewer-prev');
+  const nextArrow = viewer.querySelector('.viewer-next');
+  const closeButton = viewer.querySelector('.viewer-close');
+
+  // Keep desktop arrows beside the image and the X beside its upper-right edge.
+  function positionDesktopArrows() {
+    if (window.matchMedia('(max-width: 600px)').matches) {
+      prevArrow.style.left = '';
+      nextArrow.style.left = '';
+      nextArrow.style.right = '';
+      closeButton.style.left = '';
+      closeButton.style.right = '';
+      closeButton.style.top = '';
+      return;
+    }
+    const rect = preview.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const buttonSize = 48;
+    const gap = 7;
+    const centerY = rect.top + rect.height / 2;
+    prevArrow.style.position = 'fixed';
+    nextArrow.style.position = 'fixed';
+    prevArrow.style.left = `${Math.max(4, rect.left - buttonSize - gap)}px`;
+    nextArrow.style.left = `${Math.min(window.innerWidth - buttonSize - 4, rect.right + gap)}px`;
+    nextArrow.style.right = 'auto';
+    prevArrow.style.top = `${centerY}px`;
+    nextArrow.style.top = `${centerY}px`;
+    prevArrow.style.transform = 'translateY(-50%)';
+    nextArrow.style.transform = 'translateY(-50%)';
+
+    const closeLeft = Math.min(window.innerWidth - buttonSize - 8, rect.right + 22);
+    closeButton.style.position = 'fixed';
+    closeButton.style.left = `${Math.max(8, closeLeft)}px`;
+    closeButton.style.right = 'auto';
+    closeButton.style.top = `${Math.max(8, rect.top - 52)}px`;
+  }
+  preview.addEventListener('load', positionDesktopArrows);
+  window.addEventListener('resize', positionDesktopArrows);
+  // Navigation follows only accounts currently visible after applying the hero filter.
+  // Hidden cards are excluded, so arrows skip accounts that do not match the filter.
+  const accountImages = () => Array.from(
+    document.querySelectorAll('#accounts .acc:not([hidden]) > img')
+  ).filter(image => {
+    const card = image.closest('.acc');
+    return card && card.hidden !== true && getComputedStyle(card).display !== 'none';
+  });
+  let currentIndex = -1;
+  let currentAccountNumber = null;
+
+  function showAccount(index) {
+    const images = accountImages();
+    if (!images.length) return;
+    currentIndex = (index + images.length) % images.length;
+    const image = images[currentIndex];
+    // Read the exact number from the card dataset. The visible title also
+    // contains the price badge ("15 Euro"), so parsing textContent can merge
+    // the account number and price (e.g. "Account #11515 Euro").
+    const card = image.closest('.acc');
+    const storedNumber = card?.dataset.accountNumber;
+    const match = (image.alt || '').match(/Account\s*#?\s*(\d+)/i);
+    const accountNumber = storedNumber || (match ? match[1] : String(currentIndex + 1));
+    currentAccountNumber = accountNumber;
+    preview.src = image.currentSrc || image.src;
+    preview.alt = `Account #${accountNumber}`;
+    title.textContent = `Account #${accountNumber}`;
+    requestAnimationFrame(positionDesktopArrows);
+  }
+
+  function openViewer(image) {
+    const images = accountImages();
+    currentIndex = images.indexOf(image);
+    if (currentIndex < 0) return;
+    showAccount(currentIndex);
+    viewer.classList.add('open');
+    viewer.setAttribute('aria-hidden', 'false');
+    requestAnimationFrame(positionDesktopArrows);
+    document.body.style.overflow = 'hidden';
+  }
+
+  window.openAccountViewerForNumber = function(accountNumber) {
+    const image = accountImages().find(img => {
+      const card = img.closest('.acc');
+      return String(card?.dataset.accountNumber || '') === String(accountNumber);
+    });
+    if (image) openViewer(image);
+  };
+
+  function closeViewer() {
+    viewer.classList.remove('open');
+    viewer.setAttribute('aria-hidden', 'true');
+    preview.removeAttribute('src');
+    document.body.style.overflow = '';
+    currentIndex = -1;
+  }
+
+  if (itemsButton) {
+    itemsButton.addEventListener('click', function(event) {
+      event.stopPropagation();
+      if (currentAccountNumber === null) return;
+      const cardItemsButton = document.querySelector(
+        `.account-item-button[data-account-number="${CSS.escape(String(currentAccountNumber))}"]`
+      );
+      if (!cardItemsButton) return;
+      closeViewer();
+      cardItemsButton.click();
+    });
+  }
+
+  function move(delta) {
+    if (!viewer.classList.contains('open')) return;
+    showAccount(currentIndex + delta);
+  }
+
+  viewer.querySelector('.viewer-close').addEventListener('click', closeViewer);
+  viewer.querySelector('.viewer-prev').addEventListener('click', () => move(-1));
+  viewer.querySelector('.viewer-next').addEventListener('click', () => move(1));
+
+  document.addEventListener('click', function(e) {
+    const image = e.target.closest('#accounts .acc > img');
+    if (image) {
+      e.preventDefault();
+      // On phones, account images are display-only: never open the lightbox.
+      if (window.matchMedia('(max-width: 600px)').matches) return;
+      openViewer(image);
+      return;
+    }
+    if (e.target === viewer) closeViewer();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (!viewer.classList.contains('open')) return;
+    if (e.key === 'Escape') closeViewer();
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+  });
+
+  let touchStartX = null;
+  viewer.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+  }, {passive:true});
+  viewer.addEventListener('touchend', e => {
+    if (touchStartX === null || !e.changedTouches.length) return;
+    const deltaX = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(deltaX) > 45) move(deltaX < 0 ? 1 : -1);
+    touchStartX = null;
+  }, {passive:true});
+})();
+</script>
+
+
+
+
+<style>
+/* Mobile layout fix: keep the banner visible at the top of the page */
+@media (max-width: 768px) {
+  .container { display: flex !important; flex-direction: column !important; align-items: stretch !important; }
+  .bleach-top-nav { order: 0 !important; }
+  .hero-layout { display: flex !important; flex-direction: column !important; align-items: stretch !important; order: 1 !important; width: 100% !important; min-width: 0 !important; gap: 10px !important; }
+  .banner-column { display: flex !important; flex-direction: column !important; order: 1 !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; visibility: visible !important; }
+  .banner-column > .banner-box { display: block !important; order: 1 !important; width: 100% !important; max-width: 100% !important; min-height: 1px !important; margin: 0 auto !important; visibility: visible !important; opacity: 1 !important; }
+  .banner-column > .banner-box img { display: block !important; width: 100% !important; max-width: 100% !important; height: auto !important; min-height: 1px !important; object-fit: contain !important; visibility: visible !important; opacity: 1 !important; }
+  .banner-column > .info-bar { order: 2 !important; }
+  .banner-column > .payment-bar { order: 3 !important; }
+  .banner-column > .bleach-panel { order: 4 !important; width: 100% !important; max-width: 100% !important; }
+  .banner-column > .status { order: 5 !important; width: 100% !important; max-width: 100% !important; }
+  .banner-column > .accounts { order: 6 !important; width: 100% !important; max-width: 100% !important; }
+  .left-info-stack { order: 2 !important; width: 100% !important; max-width: 390px !important; margin: 10px auto 0 !important; transform: none !important; }
+  .visitor-stack { order: 3 !important; width: 100% !important; max-width: 240px !important; margin: 10px auto 0 !important; transform: none !important; }
+  .heroes-grid { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 7px !important; }
+  .hero-card { flex: 0 0 calc((100% - 28px) / 5) !important; min-width: 0 !important; max-width: calc((100% - 28px) / 5) !important; }
+}
+@media (max-width: 380px) {
+  .heroes-grid { gap: 5px !important; }
+  .hero-card { flex-basis: calc((100% - 20px) / 5) !important; max-width: calc((100% - 20px) / 5) !important; }
+}
+</style>
+
+
+<style>
+/* Muv-Luv account catalog: exactly 3 accounts per row on all screen sizes */
+.accounts {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  width: 100%;
+}
+.accounts .acc {
+  min-width: 0;
+}
+.accounts .acc img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+@media (max-width: 900px) {
+  .accounts {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+}
+@media (max-width: 600px) {
+  /* Phone: account images are not clickable and the lightbox is disabled. */
+  #accounts .acc > img { cursor: default !important; }
+  #accountImageViewer { display: none !important; }
+
+  /* Phone: one account card per row */
+  .accounts {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+  .accounts .acc {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .accounts .acc > img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+  .acc-title {
+    padding: 8px 6px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  .acc-price-badge {
+    padding: 3px 6px;
+    font-size: 11px;
+  }
+}
+
+/* FINAL FIX: center the single Items button in every account card */
+.acc .account-item-buttons,
+.accountList .account-item-buttons,
+#accountList .account-item-buttons {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  align-items: center !important;
+  grid-template-columns: none !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: center !important;
+}
+.acc .account-item-buttons .account-item-button,
+.accountList .account-item-buttons .account-item-button,
+#accountList .account-item-buttons .account-item-button {
+  display: block !important;
+  float: none !important;
+  flex: 0 0 180px !important;
+  width: 180px !important;
+  max-width: calc(100% - 12px) !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+
+
+/* Hero thumbnails: 12 per row, scaled to fit the available width without horizontal scrolling. */
+
+/* Muv-Luv header — adapted from the supplied Bleach catalog reference */
+.bleach-panel .bleach-title-strip {
+  display:flex !important; flex-wrap:wrap !important; align-items:baseline !important;
+  justify-content:center !important; gap:5px 12px !important; width:100% !important;
+  min-height:0 !important; padding:8px 10px !important; margin:0 0 7px !important;
+  color:#ffd76a !important; font-size:clamp(15px, 1.5vw, 22px) !important;
+  font-weight:900 !important; letter-spacing:1.2px !important; line-height:1.25 !important;
+  text-align:center !important; text-transform:uppercase !important; white-space:normal !important;
+  background:linear-gradient(100deg,#b87916 0%,#ffe58a 22%,#fff4c2 38%,#ffd34f 52%,#fff0a3 68%,#c58a24 100%) !important;
+  background-size:220% auto !important; -webkit-background-clip:text !important; background-clip:text !important;
+  -webkit-text-fill-color:transparent !important; border:0 !important; border-radius:0 !important;
+  box-shadow:none !important;
+  filter:drop-shadow(0 0 4px rgba(255,196,55,.42)) drop-shadow(0 2px 9px rgba(255,164,0,.24)) !important;
+  animation:muvHeaderGoldShine 6s ease-in-out infinite !important;
+}
+.bleach-panel .bleach-catalog-line {
+  color:#ffd76a !important; font-size:.72em !important; font-weight:900 !important;
+  letter-spacing:1px !important; white-space:normal !important; -webkit-text-fill-color:transparent !important;
+  background:linear-gradient(100deg,#c18a28,#fff0a6,#ffd34f,#fff3bd,#c18a28) !important;
+  background-size:220% auto !important; -webkit-background-clip:text !important; background-clip:text !important;
+  filter:drop-shadow(0 0 4px rgba(255,196,55,.38)) !important;
+  animation:muvHeaderGoldShine 6s ease-in-out infinite !important;
+}
+@keyframes muvHeaderGoldShine {
+  0%,100% { background-position:0% 50%; filter:drop-shadow(0 0 3px rgba(255,196,55,.32)) drop-shadow(0 2px 7px rgba(255,164,0,.18)); }
+  50% { background-position:100% 50%; filter:drop-shadow(0 0 6px rgba(255,220,100,.58)) drop-shadow(0 2px 12px rgba(255,164,0,.32)); }
+}
+.bleach-panel .hero-filter-heading {
+  display:block !important; width:fit-content !important; max-width:100% !important;
+  margin:0 auto 16px !important; padding:5px 16px !important; color:#e8d5ff !important;
+  font-size:12px !important; font-weight:800 !important; letter-spacing:2px !important;
+  line-height:1.35 !important; text-align:center !important; text-transform:uppercase !important;
+  background:rgba(0,0,0,.32) !important; border:1px solid rgba(168,85,247,.38) !important;
+  border-radius:20px !important;
+}
+@media (max-width:600px) {
+  .bleach-panel .bleach-title-strip { font-size:clamp(15px,4.2vw,20px) !important; letter-spacing:clamp(.5px,.2vw,1.2px) !important; }
+  .bleach-panel .hero-filter-heading { padding:5px 9px !important; letter-spacing:.6px !important; }
+}
+
+</style>
+
+
 <script id="matched-badges-js">
 (function () {
   function updateMatchedBadges() {
@@ -3222,9 +3356,6 @@ body.viewer-open{overflow:hidden}
           badge.appendChild(badgeImage);
         }
 
-        const badgeName = document.createElement("span");
-        badgeName.textContent = name;
-        badge.appendChild(badgeName);
         box.appendChild(badge);
       });
 
@@ -3251,157 +3382,26 @@ body.viewer-open{overflow:hidden}
 </script>
 
 
-<!-- Tawk.to live chat restored -->
-<script>
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];s1.async=true;s1.src='https://embed.tawk.to/6af60c7fe84c933e6cc13678/1k78i1khn';s1.charset='UTF-8';s1.setAttribute('crossorigin','*');s0.parentNode.insertBefore(s1,s0);})();
-</script>
-<!-- Back-to-top button: styling and scroll target adapted from supplied reference -->
-<button type="button" class="back-to-top" id="topBtn" aria-label="Back to top">▲ Top</button>
 
-<script>
-(function () {
-  const btn = document.getElementById('topBtn');
-  if (!btn) return;
-  function updateBackToTop() {
-    btn.classList.toggle('show', window.scrollY > 450);
-  }
-  window.addEventListener('scroll', updateBackToTop, { passive: true });
-  updateBackToTop();
-  btn.addEventListener('click', function () {
-    const panel = document.querySelector('.bleach-panel');
-    if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    else window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-})();
-</script>
-
-<!-- Responsive account image viewer with account title and previous/next navigation -->
-<div id="accountImageViewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Account image preview">
-  <button type="button" class="viewer-close" aria-label="Close image">×</button>
-  <button type="button" class="viewer-nav viewer-prev" aria-label="Previous account">‹</button>
-  <button type="button" class="viewer-nav viewer-next" aria-label="Next account">›</button>
-  <div class="viewer-content">
-    <h2 id="accountViewerTitle">Account</h2>
-    <img src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Enlarged account image">
-    <span id="accountViewerCount" aria-hidden="true"></span>
-  </div>
-</div>
-<script>
-(function(){
-  const viewer=document.getElementById('accountImageViewer');
-  if(!viewer) return;
-  const preview=viewer.querySelector('img');
-  const title=viewer.querySelector('#accountViewerTitle');
-  const count=viewer.querySelector('#accountViewerCount');
-  let items=[], index=0, touchStartX=0;
-  function collectItems(){
-    // Use the active filtered result list, including accounts not yet lazy-rendered.
-    items=(typeof trenutniRezultati !== 'undefined' ? trenutniRezultati : NALOZI)
-      .filter(a => !OBRISANE_SLIKE.has(a.naziv));
-  }
-  function positionDesktopArrows(){
-    if(window.matchMedia('(min-width: 601px)').matches && preview.naturalWidth){
-      const rect=preview.getBoundingClientRect();
-      const halfWidth=rect.width/2;
-      viewer.style.setProperty('--viewer-image-half',halfWidth+'px');
-
-      // Desktop only: place the X just outside the image's upper-right corner.
-      const closeButton=viewer.querySelector('.viewer-close');
-      if(closeButton){
-        closeButton.style.left=Math.min(window.innerWidth-58, rect.right+22)+'px';
-        closeButton.style.right='auto';
-        closeButton.style.top=Math.max(8, rect.top-53)+'px';
-      }
-    } else {
-      const closeButton=viewer.querySelector('.viewer-close');
-      if(closeButton){
-        closeButton.style.left='';
-        closeButton.style.right='';
-        closeButton.style.top='';
-      }
-    }
-  }
-  preview.addEventListener('load',positionDesktopArrows);
-  window.addEventListener('resize',positionDesktopArrows);
-  function showItem(nextIndex){
-    if(!items.length) return;
-    index=(nextIndex+items.length)%items.length;
-    const account=items[index];
-    preview.src=slikaSaVerzijom(account.slika);
-    requestAnimationFrame(positionDesktopArrows);
-    preview.alt=account.naziv;
-    title.textContent=account.naziv;
-    count.textContent=(index+1)+' / '+items.length;
-  }
-  function closeViewer(){
-    viewer.classList.remove('open');
-    viewer.setAttribute('aria-hidden','true');
-    preview.removeAttribute('src');
-  }
-  function openViewer(accountName){
-    collectItems();
-    const found=items.findIndex(a=>a.naziv===accountName);
-    if(found<0) return;
-    viewer.classList.add('open');
-    viewer.setAttribute('aria-hidden','false');
-    document.body.classList.add('viewer-open');
-    showItem(found);
-  }
-  function closeAndRestore(){closeViewer();document.body.classList.remove('viewer-open');}
-  viewer.querySelector('.viewer-close').addEventListener('click',closeAndRestore);
-  viewer.querySelector('.viewer-prev').addEventListener('click',()=>showItem(index-1));
-  viewer.querySelector('.viewer-next').addEventListener('click',()=>showItem(index+1));
-  document.addEventListener('click',function(e){
-    const img=e.target.closest('#accounts .acc > img');
-    if(img){
-      e.preventDefault();
-      const card=img.closest('.acc');
-      const name=card?.querySelector('.acc-title span:first-child')?.textContent.trim();
-      if(name) openViewer(name);
-      return;
-    }
-    if(e.target===viewer) closeAndRestore();
-  });
-  document.addEventListener('keydown',function(e){
-    if(!viewer.classList.contains('open')) return;
-    if(e.key==='Escape') closeAndRestore();
-    else if(e.key==='ArrowLeft'){e.preventDefault();showItem(index-1);}
-    else if(e.key==='ArrowRight'){e.preventDefault();showItem(index+1);}
-  });
-  viewer.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX;},{passive:true});
-  viewer.addEventListener('touchend',e=>{
-    const delta=e.changedTouches[0].screenX-touchStartX;
-    if(Math.abs(delta)>45) showItem(index+(delta<0?1:-1));
-  },{passive:true});
-})();
-</script>
-
-
-
-
-<style>
-/* Mobile layout fix: keep the banner visible at the top of the page */
+<style id="muvluv-mobile-five-heroes">
+/* Phones: show exactly five hero tiles in each row */
 @media (max-width: 768px) {
-  .container { display: flex !important; flex-direction: column !important; align-items: stretch !important; }
-  .bleach-top-nav { order: 0 !important; }
-  .hero-layout { display: flex !important; flex-direction: column !important; align-items: stretch !important; order: 1 !important; width: 100% !important; min-width: 0 !important; gap: 10px !important; }
-  .banner-column { display: flex !important; flex-direction: column !important; order: 1 !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; visibility: visible !important; }
-  .banner-column > .banner-box { display: block !important; order: 1 !important; width: 100% !important; max-width: 100% !important; min-height: 1px !important; margin: 0 auto !important; visibility: visible !important; opacity: 1 !important; }
-  .banner-column > .banner-box img { display: block !important; width: 100% !important; max-width: 100% !important; height: auto !important; min-height: 1px !important; object-fit: contain !important; visibility: visible !important; opacity: 1 !important; }
-  .banner-column > .info-bar { order: 2 !important; }
-  .banner-column > .payment-bar { order: 3 !important; }
-  .banner-column > .bleach-panel { order: 4 !important; width: 100% !important; max-width: 100% !important; }
-  .banner-column > .status { order: 5 !important; width: 100% !important; max-width: 100% !important; }
-  .banner-column > .accounts { order: 6 !important; width: 100% !important; max-width: 100% !important; }
-  .left-info-stack { order: 2 !important; width: 100% !important; max-width: 390px !important; margin: 10px auto 0 !important; transform: none !important; }
-  .visitor-stack { order: 3 !important; width: 100% !important; max-width: 240px !important; margin: 10px auto 0 !important; transform: none !important; }
-  .heroes-grid { display: flex !important; flex-wrap: wrap !important; justify-content: center !important; gap: 7px !important; }
-  .hero-card { flex: 0 0 calc((100% - 28px) / 5) !important; min-width: 0 !important; max-width: calc((100% - 28px) / 5) !important; }
+  #heroesGrid.heroes-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    gap: 7px !important;
+    width: 100% !important;
+  }
+  #heroesGrid.heroes-grid > .hero-card {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: none !important;
+  }
 }
 @media (max-width: 380px) {
-  .heroes-grid { gap: 5px !important; }
-  .hero-card { flex-basis: calc((100% - 20px) / 5) !important; max-width: calc((100% - 20px) / 5) !important; }
+  #heroesGrid.heroes-grid { gap: 5px !important; }
 }
 </style>
 
